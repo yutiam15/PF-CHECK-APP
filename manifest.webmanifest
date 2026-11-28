@@ -1,0 +1,19 @@
+{
+  "name": "โปรแกรมตรวจสอบ Factor F",
+  "short_name": "ตรวจสอบ Factor F",
+  "description": "ตรวจ Factor F ในแบบ ปร.5 เทียบตารางกรมบัญชีกลาง ว 481/2569 และ ว 455/2566",
+  "lang": "th",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F8F5ED",
+  "theme_color": "#8B1E24",
+  "icons": [
+    {"src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml"},
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-192-maskable.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

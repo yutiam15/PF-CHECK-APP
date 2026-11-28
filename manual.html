@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8B1E24">
+<title>คู่มือ โปรแกรมตรวจสอบ Factor F</title>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="icons/icon-192.png">
+<style>
+@font-face{font-family:"Sarabun";src:url(fonts/Sarabun-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Sarabun";src:url(fonts/Sarabun-Bold.ttf) format("truetype");font-weight:600 700;font-display:swap}
+/* SAO Digital Audit & Good Governance · คู่มือ ใช้สีชุดเดียวกับหน้าโปรแกรม */
+:root{--primary:#8B1E24;--primary-dark:#64151A;--gold:#C5A059;--ivory:#F8F5ED;--card:#FFFFFF;--text:#26364A;--text-2:#64748B;--border:#E4DCC9;--gold-soft:#F4ECDA;--th-bg:#26364A;--th-ink:#FFFFFF;--hero-bg:#8B1E24;--hero-deep:#64151A;--hero-mute:#F0DCD5;
+  --f-body:"Sarabun","Noto Sans Thai",system-ui,sans-serif;--f-num:"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--f-mono:ui-monospace,"SF Mono",Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--primary:#E3858A;--gold:#D4B373;--ivory:#141A24;--card:#1C2431;--text:#ECE6DA;--text-2:#A3AEBE;--border:#334054;--gold-soft:#2C2818;--th-bg:#2A3547;--th-ink:#ECE6DA;--hero-bg:#7A1B20;--hero-deep:#4E1014;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ivory);color:var(--text);font:16px/1.75 var(--f-body);padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(32px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.wrap{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1,h2,h3{font-family:var(--f-body);font-weight:700;line-height:1.35;text-wrap:balance;color:var(--text)}
+h1{font-size:clamp(1.3rem,5vw,1.8rem);margin:0;color:#FFFFFF}
+h2{font-size:1.25rem;margin:32px 0 10px;padding-top:14px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--gold);flex:none}
+h3{font-size:1.06rem;margin:22px 0 6px;color:var(--primary)}
+a{color:var(--primary)}
+.top{background:var(--hero-bg);color:#FFFFFF;border-radius:14px;border-bottom:3px solid var(--gold);padding:20px 18px;display:flex;flex-direction:column;gap:12px;position:relative}
+.top::before{content:"";position:absolute;left:18px;right:18px;top:10px;height:1px;background:var(--gold);opacity:.55}
+.brand{display:flex;gap:12px;align-items:center;padding-top:6px}
+.logo{width:48px;height:48px;flex:none;border-radius:12px;background:var(--hero-deep);border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold)}
+.logo svg{width:28px;height:28px}
+.code{font-family:var(--f-num);font-size:.7rem;font-weight:700;letter-spacing:.18em;color:var(--gold)}
+.by{color:var(--hero-mute);font-size:.9rem;margin:0}
+.back{display:inline-flex;align-items:center;min-height:44px;background:#FFFFFF;color:#8B1E24;text-decoration:none;font-weight:700;padding:8px 16px;border-radius:10px;align-self:flex-start}
+.doc{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px clamp(14px,4vw,36px);box-shadow:0 1px 2px rgba(38,54,74,.05),0 6px 18px -12px rgba(38,54,74,.25)}
+.toc{background:var(--gold-soft);border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:10px;padding:10px 14px;margin:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:2px 16px}
+.toc a{display:flex;align-items:center;min-height:40px;text-decoration:none;font-weight:600}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0;border:1px solid var(--border);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{border-bottom:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--th-bg);color:var(--th-ink);font-weight:700}
+tbody tr:nth-child(even){background:color-mix(in srgb,var(--ivory) 55%,transparent)} tr:last-child td{border-bottom:0}
+code,pre{font-family:var(--f-mono);font-size:.85em}
+code{background:var(--gold-soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--ivory);border:1px solid var(--border);border-left:4px solid var(--th-bg);border-radius:8px;padding:10px;overflow-x:auto}pre code{background:none;padding:0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:14px 0}
+.steps div{border:1px solid var(--border);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;font-size:.9rem;background:var(--card)}
+.steps b{font-weight:700;color:var(--primary)}
+.steps .hl{border:2px solid var(--gold);background:var(--gold-soft)}
+.formula{font-family:var(--f-num);font-variant-numeric:tabular-nums;font-size:1.08rem;text-align:center;background:var(--ivory);border:1px solid var(--border);border-radius:10px;padding:10px}
+.draft{background:#FBF1E4;color:#B45309;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-weight:600;margin:18px 0 0}
+@media (prefers-color-scheme:dark){.draft{background:#33240F;color:#F59E0B}}
+.app-foot{background:var(--hero-deep);color:var(--hero-mute);border-radius:14px;border-top:3px solid var(--gold);padding:16px 18px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.app-foot b{display:block;color:#FFFFFF}.app-foot .tag{font-family:var(--f-num);font-size:.72rem;letter-spacing:.14em;color:var(--gold);font-weight:600}
+.app-foot .ver{font-family:var(--f-num);font-size:.76rem}
+.app-foot .fb{display:flex;gap:12px;align-items:center}.app-foot .logo{width:40px;height:40px}.app-foot .logo svg{width:22px;height:22px}
+@media (min-width:640px){.top{padding:24px 26px;flex-direction:row;flex-wrap:wrap;align-items:flex-end;justify-content:space-between}.top::before{left:26px;right:26px}.back{align-self:auto}}
+.formula{font-family:var(--f-mono);background:var(--ivory);border:1px solid var(--border);border-left:4px solid var(--th-bg);border-radius:10px;padding:12px 14px;overflow-x:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 8.5h6M9 8.5v8M9 12.5h4.5"/></svg></span><div><div class="code">PF CHECK APP · USER MANUAL</div><h1>คู่มือการใช้งาน โปรแกรมตรวจสอบ Factor F</h1><p class="by">DIGITAL AUDIT &amp; GOOD GOVERNANCE · ปรับปรุง 28 พ.ย. 2569</p></div></div><a class="back" href="./">← กลับไปที่โปรแกรม</a></header>
+<div class="doc">
+<ul class="toc"><li><a href="#เกยวกบโปรแกรม">1. เกี่ยวกับโปรแกรม</a></li><li><a href="#การเปดและตดตง">2. การเปิดและติดตั้ง</a></li><li><a href="#ภาพรวมหนาจอ">3. ภาพรวมหน้าจอ</a></li><li><a href="#ขนตอนใชงานทละขน">4. ขั้นตอนใช้งานทีละขั้น</a></li><li><a href="#ตวอยางการตรวจ">5. ตัวอย่างการตรวจ</a></li><li><a href="#หลกการคำนวณ">6. หลักการคำนวณ</a></li><li><a href="#การเกบขอมลและคดลอกไป-excel">7. การเก็บข้อมูลและคัดลอกไป Excel</a></li><li><a href="#ปญหาทพบบอยและวธแก">8. ปัญหาที่พบบ่อยและวิธีแก้</a></li><li><a href="#ขอจำกดและขอควรระวง">9. ข้อจำกัดและข้อควรระวัง</a></li></ul>
+<h2 id="เกยวกบโปรแกรม">1. เกี่ยวกับโปรแกรม</h2>
+<p>โปรแกรมตรวจสอบ Factor F (PF CHECK APP) ใช้ตรวจว่าหน่วยรับตรวจเลือกค่า
+Factor F ในแบบสรุปค่าก่อสร้าง (ปร.5) ถูกต้องตามตารางของกรมบัญชีกลางหรือไม่
+และคิดผลกระทบต่อราคากลางเป็นเงินบาท โปรแกรมคำนวณในเครื่องของผู้ใช้ทั้งหมด
+ไม่ส่งข้อมูลออกไปที่ใด ผู้พัฒนาคือ ผอ.ประยุทธ เอี่ยมสร้อย</p>
+<p><strong>โปรแกรมทำอะไรได้</strong></p>
+<ul>
+<li>เลือกฉบับตาราง Factor F ตามวันที่คำนวณราคากลางโดยอัตโนมัติ</li>
+<li>เลือกตารางตามประเภทงาน เงินล่วงหน้า เงินประกันผลงาน แหล่งเงิน (VAT)
+และเขตฝนชุก</li>
+<li>เทียบอัตราส่วนแบบทศนิยม 4 ตำแหน่งตัดทิ้งทุกขั้น
+แสดงวิธีคิดทีละบรรทัดพร้อมเลขหน้าต้นฉบับ</li>
+<li>คิดผลต่างและผลกระทบต่อราคากลาง ส่งออกไป Excel หรือ CSV</li>
+<li>เทียบกับตารางฉบับก่อนให้ด้วย กรณีหน่วยงานยังใช้ตารางฉบับเดิม</li>
+<li>เปิดดูภาพ ปร.4/ปร.5 ฉบับสแกนในหน้าโปรแกรม เพื่อกรอกตัวเลขเทียบกับต้นฉบับ</li>
+</ul>
+<p><strong>ใช้กับงานก่อสร้าง 4 ประเภท</strong> อาคาร · ทาง · สะพานและท่อเหลี่ยม
+· ชลประทาน ประเภทละ 12 ตาราง (เงินล่วงหน้า 0/5/10/15% × เงินประกันผลงาน
+0/5/10%)</p>
+<p><strong>ตาราง Factor F ที่มีในโปรแกรม (4 ฉบับ)</strong></p>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ฉบับ</th>
+<th>หนังสือกรมบัญชีกลาง</th>
+<th>ดอกเบี้ยเงินกู้</th>
+<th>ใช้กับราคากลางที่คำนวณ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ว 481/2569</td>
+<td>ด่วนที่สุด ที่ กค 0433.2/ว 481 ลว. 26 มิ.ย. 2569</td>
+<td>6% ต่อปี</td>
+<td>ตั้งแต่ 26 มิ.ย. 2569</td>
+</tr>
+<tr class="even">
+<td>ว 455/2566</td>
+<td>ด่วนที่สุด ที่ กค 0433.2/ว 455 ลว. 28 ส.ค. 2566</td>
+<td>7% ต่อปี</td>
+<td>28 ส.ค. 2566 – 25 มิ.ย. 2569</td>
+</tr>
+<tr class="odd">
+<td>ว 1288/2565</td>
+<td>ด่วนที่สุด ที่ กค 0433.2/ว 1288 ลว. 17 ต.ค. 2565</td>
+<td>6% ต่อปี</td>
+<td>17 ต.ค. 2565 – 27 ส.ค. 2566</td>
+</tr>
+<tr class="even">
+<td>ว 281/2563</td>
+<td>ด่วนที่สุด ที่ กค 0433.2/ว 281 ลว. 19 มิ.ย. 2563</td>
+<td>5% ต่อปี</td>
+<td>19 มิ.ย. 2563 – 16 ต.ค. 2565</td>
+</tr>
+</tbody>
+</table></div>
+<p>ผลจากโปรแกรมเป็นร่างเพื่อตรวจทาน ผู้ตรวจต้องตรวจกับต้นฉบับ ปร.4/ปร.5 และตาราง
+Factor F ก่อนสรุปข้อตรวจพบ</p>
+<h2 id="การเปดและตดตง">2. การเปิดและติดตั้ง</h2>
+<p>เปิดโปรแกรมที่ลิงก์ <a href="https://yutiam15.github.io/PF-check-app/"
+class="uri">https://yutiam15.github.io/PF-check-app/</a>
+ใช้ได้ทันทีโดยไม่ต้องล็อกอิน และติดตั้งเป็นแอปได้</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>อุปกรณ์</th>
+<th>วิธีติดตั้ง</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Android (Chrome)</td>
+<td>เปิดลิงก์ ▸ เมนู ⋮ ▸ ติดตั้งแอป / เพิ่มลงในหน้าจอหลัก</td>
+</tr>
+<tr class="even">
+<td>iPhone / iPad (Safari)</td>
+<td>เปิดลิงก์ ▸ ปุ่มแชร์ ▸ เพิ่มไปยังหน้าจอโฮม</td>
+</tr>
+<tr class="odd">
+<td>โน้ตบุ๊ก (Chrome / Edge)</td>
+<td>เปิดลิงก์ ▸ กดไอคอน “ติดตั้งแอป” ที่ช่องที่อยู่</td>
+</tr>
+</tbody>
+</table></div>
+<p>เปิดครั้งแรกต้องต่อเน็ต หลังจากนั้นใช้ได้โดยไม่ต้องต่อเน็ต ถ้าเปิดจาก LINE หรือ
+Facebook ให้กดเปิดในเบราว์เซอร์ก่อนจึงจะติดตั้งได้</p>
+<p><strong>ให้ Claude อ่านตัวเลขจากไฟล์สแกน</strong>
+ทำได้เฉพาะโปรแกรมฉบับที่เปิดผ่าน claude.ai ซึ่งผู้พัฒนาต้องแชร์ลิงก์ให้
+ฉบับนี้เปิดดูภาพสแกนได้ แต่ต้องกรอกตัวเลขเอง</p>
+<h2 id="ภาพรวมหนาจอ">3. ภาพรวมหน้าจอ</h2>
+<p>หน้าโปรแกรมเรียงจากบนลงล่าง ผลตรวจอยู่บนสุด และเปลี่ยนทันทีที่แก้ตัวเลข</p>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ส่วน</th>
+<th>สิ่งที่อยู่ในส่วนนี้</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ส่วนหัว</td>
+<td>ชื่อโปรแกรม ปุ่ม <strong>โหลดตัวอย่าง</strong>
+<strong>ล้างเป็นโครงการใหม่</strong> และ <strong>คู่มือการใช้งาน</strong></td>
+</tr>
+<tr class="even">
+<td>ผลการตรวจ</td>
+<td>ผลรวม (ถูกต้องทุกรายการ / ไม่ถูกต้อง / ต่างที่วิธีตัดทศนิยม) จำนวนรายการ
+ผลกระทบรวม และตารางที่ใช้</td>
+</tr>
+<tr class="odd">
+<td>ขั้น 1 นำเข้าแบบ ปร.4/ปร.5</td>
+<td>ช่องวางไฟล์ รูปย่อหน้า และภาพขยาย</td>
+</tr>
+<tr class="even">
+<td>ขั้น 2 ข้อมูลโครงการและเงื่อนไข</td>
+<td>วันที่ราคากลาง ฉบับตาราง เงินล่วงหน้า เงินประกัน ดอกเบี้ย VAT ฝนชุก วิธีทศนิยม
+และกล่องแจ้งฉบับตาราง</td>
+</tr>
+<tr class="odd">
+<td>ขั้น 3 ค่างานแยกตามประเภทงาน</td>
+<td>ตารางรายการใน ปร.5 พร้อม F ที่ถูกต้อง ผลต่าง ผลกระทบ และป้ายผลตรวจ</td>
+</tr>
+<tr class="even">
+<td>ขั้น 4 รายละเอียดการคำนวณ</td>
+<td>วิธีคิดทีละบรรทัดของรายการที่เลือก</td>
+</tr>
+<tr class="odd">
+<td>ขั้น 5 ตาราง Factor F ที่ใช้</td>
+<td>ตารางทั้งแผ่น เน้นแถวที่ใช้เทียบอัตราส่วน พร้อมเลขหน้าต้นฉบับ</td>
+</tr>
+<tr class="even">
+<td>ขั้น 6 รายการตรวจ</td>
+<td>รายการให้ติ๊ก 10 ข้อ และข้อควรระวัง</td>
+</tr>
+<tr class="odd">
+<td>สนับสนุนผู้พัฒนาและส่วนท้าย</td>
+<td>ข้อมูลผู้พัฒนา ลิงก์คู่มือ และเวอร์ชัน</td>
+</tr>
+</tbody>
+</table></div>
+<p>บนมือถือ ตารางในขั้น 3 และ 5 เลื่อนซ้ายขวาได้</p>
+<h2 id="ขนตอนใชงานทละขน">4. ขั้นตอนใช้งานทีละขั้น</h2>
+<p>ตรวจโครงการหนึ่งโครงการ เริ่มจากกด <strong>ล้างเป็นโครงการใหม่</strong>
+เพื่อลบข้อมูลตัวอย่าง แล้วทำตามขั้นที่ 1–6</p>
+<h3 id="ขนท-1-นำเขาแบบ-ปร.4-ปร.5">ขั้นที่ 1 นำเข้าแบบ ปร.4 / ปร.5</h3>
+<ol type="1">
+<li>ลากไฟล์ PDF สแกน หรือรูปถ่าย JPG/PNG มาวาง หรือกดเลือกไฟล์ (อ่านได้สูงสุด 30
+หน้าต่อไฟล์)</li>
+<li>แตะรูปย่อหน้าเพื่อดูภาพขยาย ใช้เทียบตัวเลขขณะกรอกขั้น 2–3</li>
+<li>ฉบับ claude.ai เลือกหน้า ปร.5 แล้วกด <strong>ให้ Claude อ่านตัวเลขจาก
+ปร.5</strong> ตัวเลขจะลงขั้น 2–3 ให้ ต้องตรวจทานกับต้นฉบับทุกช่อง</li>
+</ol>
+<p>ไม่มีไฟล์สแกน ข้ามไปกรอกขั้น 2–3 ได้เลย</p>
+<h3 id="ขนท-2-ขอมลโครงการและเงอนไข">ขั้นที่ 2 ข้อมูลโครงการและเงื่อนไข</h3>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ช่อง</th>
+<th>กรอกอะไร</th>
+<th>ดูจากเอกสารไหน</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>วันที่คำนวณ/เห็นชอบราคากลาง</td>
+<td>วันที่ใช้เลือกฉบับตาราง</td>
+<td>ปร.5 หรือรายงานคณะกรรมการกำหนดราคากลาง</td>
+</tr>
+<tr class="even">
+<td>ฉบับตาราง Factor F</td>
+<td>ปล่อยเป็น “เลือกอัตโนมัติ” เว้นแต่ต้องการบังคับฉบับ</td>
+<td>–</td>
+</tr>
+<tr class="odd">
+<td>เงินค่าจ้างล่วงหน้า</td>
+<td>0 / 5 / 10 / 15%</td>
+<td>ปร.5 และประกาศประกวดราคา</td>
+</tr>
+<tr class="even">
+<td>เงินประกันผลงานหัก</td>
+<td>0 / 5 / 10%</td>
+<td>ปร.5 และร่างสัญญา</td>
+</tr>
+<tr class="odd">
+<td>ดอกเบี้ยเงินกู้</td>
+<td>ตามที่เขียนใน ปร.5 (ใช้ตรวจว่าเปิดตารางถูกฉบับ)</td>
+<td>ปร.5</td>
+</tr>
+<tr class="even">
+<td>แหล่งเงิน / VAT</td>
+<td>งบประมาณ หรือ เงินกู้/แหล่งที่ไม่ต้องเสีย VAT</td>
+<td>ปร.5 และเอกสารงบประมาณ</td>
+</tr>
+<tr class="odd">
+<td>เขตฝนชุก</td>
+<td>พื้นที่ปกติ / ฝนชุก 1 / ฝนชุก 2 (มีผลเฉพาะงานทางและชลประทาน)</td>
+<td>จังหวัดที่ตั้งโครงการ</td>
+</tr>
+<tr class="even">
+<td>วิธีทศนิยม</td>
+<td>ค่าตั้งต้นคือตัด 4 ตำแหน่งทุกขั้น</td>
+<td>รายละเอียดการหาค่า Factor F ของหน่วยงาน</td>
+</tr>
+</tbody>
+</table></div>
+<p>กล่องใต้ช่องกรอกบอกว่าใช้ตารางฉบับไหน และเตือนเมื่อดอกเบี้ยใน ปร.5 ไม่ตรงกับตาราง
+ติ๊ก <strong>ใช้ค่างานต้นทุนรวมทั้งโครงการ</strong>
+เฉพาะกรณีคณะกรรมการแยกกลุ่มงานตามแนวทางฯ ข้อ 8</p>
+<h3 id="ขนท-3-คางานแยกตามประเภทงาน">ขั้นที่ 3 ค่างานแยกตามประเภทงาน</h3>
+<p>กรอกทีละแถวตามรายการใน ปร.5 กด <strong>+ เพิ่มรายการ</strong>
+เมื่อมีหลายประเภทงาน</p>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>คอลัมน์</th>
+<th>ความหมาย</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>รายการใน ปร.5</td>
+<td>ชื่อรายการตามแบบ</td>
+</tr>
+<tr class="even">
+<td>ประเภทงาน</td>
+<td>อาคาร / ทาง / สะพานและท่อเหลี่ยม / ชลประทาน / ไม่ใช้ Factor F (เช่น
+ครุภัณฑ์)</td>
+</tr>
+<tr class="odd">
+<td>ค่างานต้นทุน (บาท)</td>
+<td>ยอดรวมจาก ปร.4 ที่ยังไม่คูณ Factor F</td>
+</tr>
+<tr class="even">
+<td>F หน่วยงาน</td>
+<td>ค่า Factor F ที่หน่วยรับตรวจใช้ใน ปร.5</td>
+</tr>
+<tr class="odd">
+<td>F ที่ถูกต้อง</td>
+<td>ค่าที่โปรแกรมคำนวณจากตาราง</td>
+</tr>
+<tr class="even">
+<td>ผลต่าง</td>
+<td>F หน่วยงาน − F ที่ถูกต้อง</td>
+</tr>
+<tr class="odd">
+<td>ผลกระทบ (บาท)</td>
+<td>ค่างานต้นทุน × ผลต่าง บวก (สีแดง) คือราคากลางสูงเกิน</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ป้ายผลตรวจ</th>
+<th>ความหมาย</th>
+<th>สิ่งที่ผู้ตรวจทำต่อ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ถูกต้อง</td>
+<td>ตรงตาราง</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td>ไม่ถูกต้อง</td>
+<td>ไม่ตรงตารางฉบับที่ต้องใช้และฉบับก่อน</td>
+<td>ตรวจเงื่อนไขขั้น 2 ให้แน่ใจ แล้วบันทึกเป็นข้อตรวจพบ</td>
+</tr>
+<tr class="odd">
+<td>ต่างที่วิธีตัดทศนิยม</td>
+<td>ตรงเมื่อคิดด้วยวิธีทศนิยมอีกแบบ ต่างเพียง 0.0001</td>
+<td>ดูว่าหน่วยงานใช้วิธีเดียวทั้งโครงการและบันทึกวิธีไว้หรือไม่</td>
+</tr>
+<tr class="even">
+<td>ตรงตารางฉบับก่อน</td>
+<td>ตรงตารางฉบับเดิม ไม่ตรงฉบับใหม่</td>
+<td>ตรวจว่าหน่วยงานได้รับแจ้งตารางฉบับใหม่แล้วหรือยัง ณ วันคำนวณราคากลาง</td>
+</tr>
+<tr class="odd">
+<td>ใช้ตารางฉบับเก่า</td>
+<td>วันที่ราคากลางอยู่ก่อน 19 มิ.ย. 2563</td>
+<td>ตรวจกับตารางฉบับที่ใช้ขณะนั้นเอง</td>
+</tr>
+<tr class="even">
+<td>ไม่ใช้ Factor F</td>
+<td>รายการที่ไม่คูณ Factor F</td>
+<td>ตรวจว่าใน ปร.5 ไม่ได้คูณจริง</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="ขนท-4-รายละเอยดการคำนวณ">ขั้นที่ 4 รายละเอียดการคำนวณ</h3>
+<p>คลิกที่แถวในขั้น 3 (นอกช่องกรอก) โปรแกรมจะแสดงตารางที่เปิด เลขหน้าต้นฉบับ ค่า B C
+D E และการตัดทศนิยมทีละขั้น คัดลอกไปแนบกระดาษทำการได้</p>
+<h3 id="ขนท-5-ตาราง-factor-f-ทใช">ขั้นที่ 5 ตาราง Factor F ที่ใช้</h3>
+<p>แสดงตารางทั้งแผ่นของรายการที่เลือก แถวที่ใช้เทียบอัตราส่วนเน้นสีทอง
+ใช้เทียบกับหน้าต้นฉบับตามเลขหน้าที่แสดง</p>
+<h3 id="ขนท-6-รายการตรวจ">ขั้นที่ 6 รายการตรวจ</h3>
+<p>ติ๊กรายการที่ตรวจแล้ว 10 ข้อ เช่น ฉบับตาราง เงื่อนไขเงินล่วงหน้า ค่างานต้นทุน
+ประเภทงาน เขตฝนชุก โปรแกรมจำไว้ในเครื่องนี้</p>
+<h2 id="ตวอยางการตรวจ">5. ตัวอย่างการตรวจ</h2>
+<p>กด <strong>โหลดตัวอย่าง</strong> จะได้โครงการอาคารเรียนพร้อมถนนภายใน พบผล
+“ไม่ถูกต้อง 1 รายการ” ผลกระทบ +41,650.00 บาท</p>
+<p><strong>ข้อมูลโครงการ</strong> ราคากลางลงวันที่ 15 ส.ค. 2569 → ตาราง ว
+481/2569 · เงินล่วงหน้า 15% · ประกันผลงาน 10% · ดอกเบี้ย 6% · งบประมาณ VAT 7%
+· พื้นที่ปกติ</p>
+<div class="tw"><table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>รายการ</th>
+<th>ประเภทงาน</th>
+<th>ค่างานต้นทุน (บาท)</th>
+<th>F หน่วยงาน</th>
+<th>F ที่ถูกต้อง</th>
+<th>ผลกระทบ (บาท)</th>
+<th>ผลตรวจ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>งานอาคาร</td>
+<td>อาคาร</td>
+<td>8,450,000.00</td>
+<td>1.2929</td>
+<td>1.2929</td>
+<td>0.00</td>
+<td>ถูกต้อง</td>
+</tr>
+<tr class="even">
+<td>งานถนน คสล. ภายใน</td>
+<td>ทาง</td>
+<td>4,250,000.00</td>
+<td>1.3700</td>
+<td>1.3602</td>
+<td>+41,650.00</td>
+<td>ไม่ถูกต้อง</td>
+</tr>
+<tr class="odd">
+<td>ครุภัณฑ์ห้องเรียน</td>
+<td>ไม่ใช้ Factor F</td>
+<td>350,000.00</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>ไม่ใช้ Factor F</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="งานอาคาร-เทยบอตราสวน">งานอาคาร: เทียบอัตราส่วน</h3>
+<p>ตารางงานอาคาร ตารางที่ 12/12 (ว 481 หน้า 15) ค่างาน 8.45 ล้านบาท
+อยู่ระหว่างแถว 5 และ 10 ล้านบาท</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>ค่า</th>
+<th>คำนวณ</th>
+<th>ผล</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D (แถว 5 ล้าน)</td>
+<td>จากตาราง</td>
+<td>1.2972</td>
+</tr>
+<tr class="even">
+<td>E (แถว 10 ล้าน)</td>
+<td>จากตาราง</td>
+<td>1.2909</td>
+</tr>
+<tr class="odd">
+<td>N</td>
+<td>(1.2972 − 1.2909) × (8.45 − 5) = 0.021735 → ตัด</td>
+<td>0.0217</td>
+</tr>
+<tr class="even">
+<td>R</td>
+<td>0.0217 ÷ (10 − 5) = 0.00434 → ตัด</td>
+<td>0.0043</td>
+</tr>
+<tr class="odd">
+<td>F</td>
+<td>1.2972 − 0.0043</td>
+<td><strong>1.2929</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>ถ้าคิดจบแล้วตัดครั้งเดียวจะได้ 1.2928 ต่างกัน 0.0001 โปรแกรมจึงแสดงทั้งสองค่าในขั้น
+4</p>
+<h3 id="งานถนน-คางานตำกวาแถวแรก">งานถนน: ค่างานต่ำกว่าแถวแรก</h3>
+<p>ค่างาน 4.25 ล้านบาท ต่ำกว่าแถว ≤ 5 ล้านบาท จึงใช้ค่าแถวแรก 1.3602
+(ตารางงานทาง 12/12) หน่วยงานใช้ 1.3700 สูงเกิน 0.0098 ราคากลางสูงเกิน
+4,250,000 × 0.0098 = <strong>41,650.00 บาท</strong>
+(ก่อนปัดเศษราคากลาง)</p>
+<h3 id="กรณหนวยงานใชตารางฉบบกอน">กรณีหน่วยงานใช้ตารางฉบับก่อน</h3>
+<p>ถ้างานอาคารเดียวกันใช้ F = 1.2942 ซึ่งเป็นค่าจากตาราง ว 455/2566 (ดอกเบี้ย 7%)
+โปรแกรมจะแสดง “ตรงตารางฉบับก่อน (ว 455/2566)” แทน “ไม่ถูกต้อง” ผู้ตรวจต้องดูว่า ณ
+วันคำนวณราคากลาง หน่วยงานได้รับแจ้ง ว 481 แล้วหรือยัง</p>
+<h2 id="หลกการคำนวณ">6. หลักการคำนวณ</h2>
+<p>ทุกรายการผ่าน 5 ขั้น ตามลำดับ</p>
+<ol type="1">
+<li>เลือกฉบับตารางจากวันที่ราคากลาง</li>
+<li>เลือกตาราง 1 ใน 12 ตามประเภทงาน เงินล่วงหน้า และเงินประกันผลงาน</li>
+<li>เลือกคอลัมน์ตาม VAT และเขตฝนชุก</li>
+<li>หาค่า F จากค่างานต้นทุน (ตรงแถว หรือเทียบอัตราส่วน)</li>
+<li>เทียบกับค่าที่หน่วยงานใช้ แล้วคิดผลกระทบ</li>
+</ol>
+<h3 id="เลอกฉบบตาราง">6.1 เลือกฉบับตาราง</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>วันที่คำนวณราคากลาง</th>
+<th>ตารางที่ใช้</th>
+<th>เทียบฉบับก่อนด้วย</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ตั้งแต่ 26 มิ.ย. 2569</td>
+<td>ว 481/2569 (ดอกเบี้ย 6%)</td>
+<td>ว 455/2566</td>
+</tr>
+<tr class="even">
+<td>28 ส.ค. 2566 – 25 มิ.ย. 2569</td>
+<td>ว 455/2566 (ดอกเบี้ย 7%)</td>
+<td>ว 1288/2565</td>
+</tr>
+<tr class="odd">
+<td>17 ต.ค. 2565 – 27 ส.ค. 2566</td>
+<td>ว 1288/2565 (ดอกเบี้ย 6%)</td>
+<td>ว 281/2563</td>
+</tr>
+<tr class="even">
+<td>19 มิ.ย. 2563 – 16 ต.ค. 2565</td>
+<td>ว 281/2563 (ดอกเบี้ย 5%)</td>
+<td>ไม่มีในระบบ</td>
+</tr>
+<tr class="odd">
+<td>ก่อน 19 มิ.ย. 2563</td>
+<td>ไม่มีในระบบ ตรวจกับฉบับที่ใช้ขณะนั้นเอง</td>
+<td>–</td>
+</tr>
+</tbody>
+</table></div>
+<p>โปรแกรมใช้วันที่ในหนังสือเวียนเป็นเกณฑ์
+หน่วยงานที่ได้รับแจ้งช้ากว่าวันนั้นอาจใช้ตารางฉบับเดิมได้ถูกต้อง จึงเทียบฉบับก่อนให้ด้วย</p>
+<h3 id="เลอกคอลมน">6.2 เลือกคอลัมน์</h3>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>แหล่งเงิน</th>
+<th>พื้นที่</th>
+<th>คอลัมน์ที่ใช้</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>งบประมาณ (VAT 7%)</td>
+<td>ปกติ</td>
+<td>Factor F</td>
+</tr>
+<tr class="even">
+<td>งบประมาณ (VAT 7%)</td>
+<td>ฝนชุก 1 หรือ 2 (งานทาง/ชลประทาน)</td>
+<td>Factor F ฝนชุก 1 หรือ 2</td>
+</tr>
+<tr class="odd">
+<td>เงินกู้ / ไม่เสีย VAT</td>
+<td>ปกติ</td>
+<td>รวมในรูป Factor</td>
+</tr>
+<tr class="even">
+<td>เงินกู้ / ไม่เสีย VAT</td>
+<td>ฝนชุก</td>
+<td>Factor F ฝนชุก ÷ 1.07 แล้วตัด 4 ตำแหน่ง</td>
+</tr>
+</tbody>
+</table></div>
+<p>ตารางงานอาคารและงานสะพานไม่มีช่องฝนชุก ใช้ช่องปกติเสมอ</p>
+<h3 id="หาคา-f-จากคางานตนทน">6.3 หาค่า F จากค่างานต้นทุน</h3>
+<p>A = ค่างานต้นทุน (บาท) ÷ 1,000,000 ใช้ทุกหลัก</p>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>กรณี</th>
+<th>วิธีหา F</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A ตรงแถวในตารางพอดี</td>
+<td>ใช้ค่าในตาราง ไม่เทียบอัตราส่วน</td>
+</tr>
+<tr class="even">
+<td>A ต่ำกว่าแถวแรก</td>
+<td>ใช้แถวแรก</td>
+</tr>
+<tr class="odd">
+<td>A สูงกว่าแถวสุดท้าย</td>
+<td>ใช้แถวสุดท้าย (แถว “&gt; 500” อาคาร · “&gt; 700” ทาง · “≥ 200” สะพาน ·
+“&gt; 1000” ชลประทาน)</td>
+</tr>
+<tr class="even">
+<td>A อยู่ระหว่างแถว B และ C</td>
+<td>เทียบอัตราส่วนตามสูตรด้านล่าง</td>
+</tr>
+</tbody>
+</table></div>
+<p class="formula">
+N = (D − E) × (A − B)  ·  R = N ÷ (C − B)  ·  F = D − R
+</p>
+<p>D และ E คือค่า F ที่แถว B และ C ค่าตั้งต้นตัด N และ R เหลือทศนิยม 4 ตำแหน่งทุกขั้น
+เลือกแบบคิดจบแล้วตัดครั้งเดียวได้ในขั้น 2</p>
+<p>บางช่วงต้นฉบับพิมพ์ค่าเพิ่มขึ้น (เช่น งานทาง 180–190 ล้านบาท) N จะติดลบ
+โปรแกรมแสดงทั้งค่าตัดเข้าหาศูนย์และค่าปัดลง (floor) ให้คณะกรรมการพิจารณา</p>
+<h3 id="ผลกระทบตอราคากลาง">6.4 ผลกระทบต่อราคากลาง</h3>
+<p class="formula">
+ผลกระทบ = ค่างานต้นทุน × (F หน่วยงาน − F ที่ถูกต้อง)
+</p>
+<p>ผลบวก = ราคากลางสูงเกิน · ผลลบ = ราคากลางต่ำกว่า
+ตัวเลขนี้ยังไม่ปัดเศษราคากลางตามหลักเกณฑ์</p>
+<h2 id="การเกบขอมลและคดลอกไป-excel">7. การเก็บข้อมูลและคัดลอกไป Excel</h2>
+<p>ข้อมูลที่กรอกเก็บไว้ในเบราว์เซอร์เครื่องนั้นเท่านั้น ไม่ส่งขึ้นเซิร์ฟเวอร์
+และไม่ตามไปเครื่องอื่น</p>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ข้อมูล</th>
+<th>เก็บที่ไหน</th>
+<th>หายเมื่อไร</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ข้อมูลโครงการ รายการ และรายการตรวจที่ติ๊ก</td>
+<td>เบราว์เซอร์เครื่องนี้</td>
+<td>กดล้างเป็นโครงการใหม่ ล้างข้อมูลเบราว์เซอร์ หรือใช้หน้าต่างส่วนตัว</td>
+</tr>
+<tr class="even">
+<td>ไฟล์สแกนที่นำเข้า</td>
+<td>หน้าจอเท่านั้น</td>
+<td>ปิดหรือโหลดหน้าใหม่</td>
+</tr>
+</tbody>
+</table></div>
+<p>ตรวจโครงการถัดไปทับข้อมูลเดิม จึงควรส่งออกผลก่อนทุกครั้ง</p>
+<p><strong>คัดลอกผลไป Excel</strong></p>
+<ol type="1">
+<li>กด <strong>คัดลอกตารางไปวาง Excel</strong> ในขั้น 3</li>
+<li>เปิด Excel คลิกเซลล์ A1 แล้วกด Ctrl+V</li>
+<li>ได้ชื่อโครงการ เงื่อนไข และตารางผลตรวจทุกแถว</li>
+</ol>
+<p>กด <strong>บันทึก CSV</strong> เพื่อได้ไฟล์ “FactorF-result.csv”
+พร้อมชื่อตาราง เลขหน้า และคอลัมน์ที่ใช้ เปิดด้วย Excel ได้ภาษาไทยถูกต้อง</p>
+<h2 id="ปญหาทพบบอยและวธแก">8. ปัญหาที่พบบ่อยและวิธีแก้</h2>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>อาการ</th>
+<th>สาเหตุ</th>
+<th>วิธีแก้</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>กดให้ Claude อ่านแล้วขึ้นว่าอ่านภาพไม่ได้</td>
+<td>ฉบับนี้ไม่ได้เปิดผ่าน claude.ai</td>
+<td>ดูภาพขยายแล้วกรอกเอง หรือใช้ฉบับ claude.ai ที่ผู้พัฒนาแชร์ให้</td>
+</tr>
+<tr class="even">
+<td>“เปิดไฟล์ไม่ได้”</td>
+<td>ไฟล์ PDF ติดรหัสผ่านหรือเสีย</td>
+<td>แปลงเป็นรูป JPG แล้วนำเข้า</td>
+</tr>
+<tr class="odd">
+<td>กล่องแดง “อาจเปิดตารางผิดฉบับ”</td>
+<td>ดอกเบี้ยใน ปร.5 ไม่ตรงกับฉบับที่ต้องใช้</td>
+<td>ตรวจวันที่ราคากลางและวันที่หน่วยงานได้รับหนังสือเวียน</td>
+</tr>
+<tr class="even">
+<td>ป้าย “ต่างที่วิธีตัดทศนิยม”</td>
+<td>หน่วยงานคิดจบแล้วตัดครั้งเดียว</td>
+<td>หลักเกณฑ์ไม่ได้เขียนตรง ไม่ควรสรุปว่าผิดทันที</td>
+</tr>
+<tr class="odd">
+<td>เลือกฝนชุกแล้วค่าไม่เปลี่ยน</td>
+<td>งานอาคารและสะพานไม่มีช่องฝนชุก</td>
+<td>ถูกต้องแล้ว ใช้ช่องปกติ</td>
+</tr>
+<tr class="even">
+<td>ติดตั้งแอปไม่ได้</td>
+<td>เปิดอยู่ใน LINE หรือ Samsung Internet</td>
+<td>เปิดลิงก์ใน Chrome หรือ Safari แล้วติดตั้ง</td>
+</tr>
+<tr class="odd">
+<td>เปิดแล้วยังเป็นรุ่นเก่า</td>
+<td>เครื่องเก็บรุ่นเดิมไว้</td>
+<td>ต่อเน็ตแล้วปิดเปิดแอปใหม่ 1–2 ครั้ง</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ขอจำกดและขอควรระวง">9. ข้อจำกัดและข้อควรระวัง</h2>
+<ul>
+<li><strong>มีตาราง 4 ฉบับ</strong> (ว 281/2563, ว 1288/2565, ว 455/2566,
+ว 481/2569) ราคากลางก่อน 19 มิ.ย. 2563 ต้องตรวจเอง</li>
+<li><strong>ตาราง ว 281, ว 1288 และ ว 455</strong> ดึงจากไฟล์สแกน
+ทุกแถวตรวจด้วยความสัมพันธ์ในตาราง
+และแถวที่อ่านไม่ชัดหรือตราประทับทับได้ตรวจกับภาพต้นฉบับแล้ว
+ก่อนสรุปข้อตรวจพบควรเทียบกับหน้าต้นฉบับที่โปรแกรมอ้าง</li>
+<li><strong>การอ่านไฟล์สแกนด้วย Claude</strong> มีเฉพาะฉบับ claude.ai
+และอาจผิดพลาด ต้องตรวจทานทุกครั้ง และต้องระบุเขตฝนชุกเอง</li>
+<li><strong>ดุลพินิจของคณะกรรมการ</strong> การจัดประเภทงาน การแยกกลุ่มงาน
+และแหล่งเงิน โปรแกรมไม่ตัดสินแทน</li>
+<li><strong>ไม่รองรับ</strong> กรณีเงินกู้บางส่วนผสมเงินงบประมาณ (สัดส่วน P%)</li>
+<li><strong>เก็บได้ครั้งละ 1 โครงการต่อเครื่อง</strong> คัดลอกผลไป Excel
+ก่อนเริ่มโครงการใหม่</li>
+</ul>
+
+<p class="draft">ผลการตรวจเป็นร่าง โปรดสอบทานกับต้นฉบับ ปร.4/ปร.5 และตาราง Factor F ก่อนนำไปใช้จริง การจัดประเภทงาน การแยกกลุ่มงาน และแหล่งเงิน เป็นดุลพินิจของคณะกรรมการกำหนดราคากลาง</p>
+</div>
+<footer class="app-foot"><div class="fb"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 8.5h6M9 8.5v8M9 12.5h4.5"/></svg></span><div><b>พัฒนาโดย ผอ.ประยุทธ เอี่ยมสร้อย</b><span class="tag">DIGITAL AUDIT INNOVATION</span></div></div><div class="ver">เวอร์ชัน 2569.11.28 · fcheck-v4 · ปรับปรุง 28 พ.ย. 2569</div></footer>
+</div>
+<script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){navigator.serviceWorker.register("sw.js").catch(()=>{})}</script>
+</body>
+</html>

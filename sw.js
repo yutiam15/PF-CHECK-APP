@@ -1,5 +1,5 @@
 // เก็บไฟล์โปรแกรมไว้ในเครื่อง เพื่อเปิดใช้ได้โดยไม่ต้องต่อเน็ต
-const CACHE = "fcheck-v5";
+const CACHE = "fcheck-v6";
 const FILES = ["./", "./index.html", "./manual.html", "./manifest.webmanifest",
   "./icons/icon.svg", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-192-maskable.png", "./icons/icon-512-maskable.png",
   "./vendor/pdf.min.js", "./vendor/pdf.worker.min.js", "./vendor/tesseract/tesseract.min.js",

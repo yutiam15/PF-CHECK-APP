@@ -234,7 +234,7 @@ details[open]{padding-bottom:12px}
     <label class="f">ดอกเบี้ยเงินกู้ที่ระบุใน ปร.5 (%)<input id="p_int" type="text" inputmode="decimal"></label>
     <label class="f">แหล่งเงิน / VAT<select id="p_vat"><option value="7">งบประมาณ เสีย VAT 7% (ช่อง Factor F)</option><option value="0">เงินกู้/แหล่งที่ไม่ต้องเสีย VAT (ช่อง รวมในรูป Factor)</option></select></label>
     <label class="f">เขตฝนชุก (งานทาง/ชลประทาน)<select id="p_rain"><option value="0">พื้นที่ปกติ</option><option value="1">ฝนชุก 1</option><option value="2">ฝนชุก 2</option></select></label>
-    <label class="f">วิธีทศนิยมเมื่อเทียบอัตราส่วน<select id="p_round"><option value="step">ตัด 4 ตำแหน่งทุกขั้น (N, R)</option><option value="once">คิดจบแล้วตัด 4 ตำแหน่งครั้งเดียว</option></select></label>
+    <label class="f">วิธีทศนิยมเมื่อเทียบอัตราส่วน<select id="p_round"><option value="step">ตัด 4 ตำแหน่งทุกขั้น (N, R)</option><option value="once">คิดจบแล้วตัด 4 ตำแหน่งครั้งเดียว</option><option value="round">คิดจบแล้วปัด 4 ตำแหน่ง (ปัดตามหลักคณิตศาสตร์)</option></select></label>
   </div>
   <label class="row"><input id="p_total" type="checkbox"> ใช้ค่างานต้นทุนรวมทั้งโครงการเปิดตาราง Factor F ทุกประเภทงาน (กรณีคณะกรรมการแยกกลุ่มงานตามแนวทางฯ ข้อ 8)</label>
   <div class="base" id="verBox"></div>
@@ -298,7 +298,7 @@ details[open]{padding-bottom:12px}
 <footer class="app-foot">
   <div class="foot-brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 8.5h6M9 8.5v8M9 12.5h4.5"/></svg></span><div><b>พัฒนาโดย ผอ.ประยุทธ เอี่ยมสร้อย</b><span>DIGITAL AUDIT INNOVATION</span></div></div>
   <nav aria-label="ลิงก์ส่วนท้าย"><a href="manual.html">คู่มือการใช้งาน</a><a href="https://yutiam15.github.io/PK-check-app/">โปรแกรมตรวจสอบค่า K</a></nav>
-  <div class="ver">เวอร์ชัน 2569.11.28 · fcheck-v5 · ตาราง ว 281/2563 · ว 1288/2565 · ว 455/2566 · ว 481/2569</div>
+  <div class="ver">เวอร์ชัน 2569.11.28 · fcheck-v6 · ตาราง ว 281/2563 · ว 1288/2565 · ว 455/2566 · ว 481/2569</div>
 </footer>
 </div>
 
@@ -324,6 +324,9 @@ const beISO = iso => { if(!iso) return ""; const [y,m,d] = iso.split("-"); retur
 /* ทศนิยม 4 ตำแหน่ง ตัดทิ้ง (เข้าหาศูนย์) และแบบปัดลง (floor) — ทำงานบนจำนวนเต็มหน่วย 1e-4 เพื่อกันเลขทศนิยมลอย */
 const t4 = x => Math.trunc(Math.round(x*1e8)/1e4)/1e4;
 const fl4 = x => Math.floor(Math.round(x*1e8)/1e4)/1e4;
+/* ปัดตามหลักคณิตศาสตร์ (ครึ่งขึ้น) 4 ตำแหน่ง */
+const rh4 = x => Math.sign(x) * Math.floor(Math.abs(Math.round(x*1e8))/1e4 + 0.5)/1e4;
+const MODES = {step:"ตัดทุกขั้น", once:"คิดจบแล้วตัด", round:"คิดจบแล้วปัด"};
 
 /* ---------- สถานะ ---------- */
 let S, uid = 1;
@@ -379,7 +382,7 @@ function lookup(ver, work, adv, ret, vat, rain, A, mode){
         F = Math.round((D - R)*1e4)/1e4; L.push(`F = D − R = ${f4(D)} − ${f4(R)} = ${f4(F)}`);
         if (raw < 0) { neg = true; const N2 = fl4(raw), R2 = fl4(N2/(C-B)); F2 = Math.round((D-R2)*1e4)/1e4; L.push(`⚠ N ติดลบ (ตารางพิมพ์ค่าเพิ่มขึ้น) · ถ้าปัดลงแบบ floor: N = ${f4(N2)} · R = ${f4(R2)} · F = ${f4(F2)}`); }
       } else {
-        const ex = D - raw/(C-B); F = t4(ex); L.push(`F = D − ΔF × ΔA ÷ (C − B) = ${ex.toFixed(8)} → ตัด 4 ตำแหน่งครั้งเดียว = ${f4(F)}`);
+        const ex = D - raw/(C-B); F = mode === "round" ? rh4(ex) : t4(ex); L.push(`F = D − ΔF × ΔA ÷ (C − B) = ${ex.toFixed(8)} → ${mode === "round" ? "ปัดตามหลักคณิตศาสตร์" : "ตัด"} 4 ตำแหน่งครั้งเดียว = ${f4(F)}`);
       }
     }
   }
@@ -399,13 +402,14 @@ function evalAll(){
     const baht = p.total ? totalA : cost, A = Math.round(baht/1e6*1e8)/1e8;
     const L = lookup(ver, it.work, adv, ret, vat, rain, A, p.round);
     if (L.err) { e.status = ["c-down", L.err]; return e; }
-    const alt = lookup(ver, it.work, adv, ret, vat, rain, A, p.round === "step" ? "once" : "step");
-    Object.assign(e, {L, A, baht, Fx:L.F, Falt:alt.F});
+    const alts = Object.keys(MODES).filter(m => m !== p.round).map(m => ({m, F:lookup(ver, it.work, adv, ret, vat, rain, A, m).F}));
+    Object.assign(e, {L, A, baht, Fx:L.F, alts});
     if (p.total) L.lines.splice(2, 1, `A = ค่างานต้นทุนรวมทั้งโครงการ ${money(totalA)} บาท ÷ 1,000,000 = ${A} ล้านบาท`);
     if (!Number.isFinite(fAg)) { e.status = ["c-info","กรอก F หน่วยงาน"]; return e; }
     e.diff = Math.round((fAg - L.F)*1e4)/1e4; e.imp = cost * e.diff;
     if (Math.abs(e.diff) < 5e-5) e.status = ["c-up","ถูกต้อง"];
-    else if (Math.abs(fAg - alt.F) < 5e-5 || (L.F2 != null && Math.abs(fAg - L.F2) < 5e-5)) e.status = ["c-warn","ต่างที่วิธีตัดทศนิยม"];
+    else if (alts.some(x => Math.abs(fAg - x.F) < 5e-5)) e.status = ["c-warn","ต่างที่วิธีทศนิยม (" + MODES[alts.find(x => Math.abs(fAg - x.F) < 5e-5).m] + ")"];
+    else if (L.F2 != null && Math.abs(fAg - L.F2) < 5e-5) e.status = ["c-warn","ต่างที่วิธีทศนิยม (ค่าติดลบ)"];
     else {
       const P = prev ? lookup(prev, it.work, adv, ret, vat, rain, A, p.round) : null;
       if (P && !P.err && Math.abs(fAg - P.F) < 5e-5) { e.status = ["c-warn",`ตรงตารางฉบับก่อน (${prev.short})`]; e.prevF = P.F; }
@@ -458,12 +462,12 @@ function renderSummary(tot){
   if (oldv) { cls="warn"; v="ต้องใช้ตารางฉบับเก่า"; s="วันที่ราคากลางอยู่ก่อนตารางทุกฉบับในระบบ"; }
   else if (chk.length) {
     if (bad) { cls="down"; v=`ไม่ถูกต้อง ${bad} รายการ`; s=`ผลกระทบต่อราคากลาง ${tot.sumImp>0?"สูงเกิน":"ต่ำกว่า"} ${money(Math.abs(tot.sumImp))} บาท (ก่อนปัดเศษราคากลาง)`; }
-    else if (warn) { cls="warn"; v="ต่างที่วิธีตัดทศนิยม"; s="ค่าต่างเพียงหลักที่ 4 ตรวจว่าหน่วยงานใช้วิธีเดียวทั้งโครงการ"; }
+    else if (warn) { cls="warn"; v="ต่างที่วิธีทศนิยม"; s="ค่าต่างเพียงหลักที่ 4 ตรวจว่าหน่วยงานใช้วิธีเดียวทั้งโครงการ"; }
     else { cls="up"; v="ถูกต้องทุกรายการ"; s="Factor F ตรงกับตาราง"; }
   }
   const {ver} = pickVersion();
   $("summary").innerHTML = `<div class="tile main ${cls}"><span class="k">ผลการตรวจ Factor F</span><span class="v ${cls}">${esc(v)}</span><span class="s">${esc(s)}</span>${S.example?'<span class="chip c-warn" style="align-self:flex-start">ข้อมูลตัวอย่าง</span>':""}</div>
-   <div class="tile"><span class="k">รายการที่ตรวจ</span><span class="v">${chk.length}<span class="unit">รายการ</span></span><span class="s">ถูก ${ok} · ผิด ${bad} · ต่างที่ทศนิยม ${warn}</span></div>
+   <div class="tile"><span class="k">รายการที่ตรวจ</span><span class="v">${chk.length}<span class="unit">รายการ</span></span><span class="s">ถูก ${ok} · ผิด ${bad} · ต่างที่วิธีทศนิยม ${warn}</span></div>
    <div class="tile"><span class="k">ผลกระทบรวม</span><span class="v ${tot.sumImp>0?"down":tot.sumImp<0?"up":""}">${tot.sumImp?(tot.sumImp>0?"+":"")+money(tot.sumImp):"0.00"}<span class="unit">บาท</span></span><span class="s">ค่างานต้นทุน × ผลต่าง F</span></div>
    <div class="tile"><span class="k">ตารางที่ใช้</span><span class="v" style="font-size:1.1rem">${ver?esc(ver.short):"ไม่มีในระบบ"}</span><span class="s">${ver?`ดอกเบี้ย ${ver.interest}% · ล่วงหน้า ${S.p.adv}% · ประกัน ${S.p.ret}%`:"ยังไม่มีในระบบ"}</span></div>`;
 }
@@ -473,7 +477,7 @@ function renderDetail(){
   S.sel = e.it.id;
   $("detailTitle").textContent = e.it.label || e.it.work;
   const L = e.L.lines.slice();
-  L.push("", `Factor F ที่ถูกต้อง = ${f4(e.Fx)}   (อีกวิธีทศนิยม = ${f4(e.Falt)}${e.L.F2!=null?` · floor = ${f4(e.L.F2)}`:""})`);
+  L.push("", `Factor F ที่ถูกต้อง (${MODES[S.p.round]}) = ${f4(e.Fx)}   · ${e.alts.map(x => MODES[x.m] + ' = ' + f4(x.F)).join(' · ')}${e.L.F2!=null?` · floor = ${f4(e.L.F2)}`:""}`);
   if (e.prevF != null) L.push(`ค่าที่หน่วยงานใช้ตรงกับตารางฉบับก่อน = ${f4(e.prevF)} · ตรวจว่าหน่วยงานได้รับแจ้งตารางฉบับใหม่แล้วหรือยัง ณ วันคำนวณราคากลาง`);
   if (Number.isFinite(e.fAg)) { L.push(`Factor F ที่หน่วยงานใช้ = ${f4(e.fAg)}   ผลต่าง = ${(e.diff>0?"+":"")+f4(e.diff)}`);
     L.push(`ผลกระทบ = ${money(e.cost)} × ${f4(e.diff)} = ${money(e.imp)} บาท`); }

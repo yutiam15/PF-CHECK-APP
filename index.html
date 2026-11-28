@@ -218,7 +218,7 @@ details[open]{padding-bottom:12px}
   </div>
   <div class="thumbs" id="thumbs"></div>
   <div id="pview" class="pview" hidden></div>
-  <div class="row"><button class="pri" id="readBtn" type="button" disabled>ให้ Claude อ่านตัวเลขจาก ปร.5</button><span class="msg" id="readMsg" aria-live="polite"></span></div>
+  <div class="row"><button class="pri" id="readBtn" type="button" disabled>อ่านตัวเลขจาก ปร.5</button><span class="msg" id="readMsg" aria-live="polite"></span></div>
   <p class="hint" id="scanHint">แตะรูปหน้าเพื่อเลือกหรือไม่เลือกและดูภาพขยาย ควรเลือกเฉพาะหน้า ปร.5 (แบบสรุปค่าก่อสร้าง) · ไม่มีไฟล์ก็กรอกขั้น 2–3 เองได้ · ตัวเลขที่อ่านได้ต้องตรวจทานกับต้นฉบับทุกครั้ง</p>
 </section>
 
@@ -298,7 +298,7 @@ details[open]{padding-bottom:12px}
 <footer class="app-foot">
   <div class="foot-brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 8.5h6M9 8.5v8M9 12.5h4.5"/></svg></span><div><b>พัฒนาโดย ผอ.ประยุทธ เอี่ยมสร้อย</b><span>DIGITAL AUDIT INNOVATION</span></div></div>
   <nav aria-label="ลิงก์ส่วนท้าย"><a href="manual.html">คู่มือการใช้งาน</a><a href="https://yutiam15.github.io/PK-check-app/">โปรแกรมตรวจสอบค่า K</a></nav>
-  <div class="ver">เวอร์ชัน 2569.11.28 · fcheck-v4 · ตาราง ว 281/2563 · ว 1288/2565 · ว 455/2566 · ว 481/2569</div>
+  <div class="ver">เวอร์ชัน 2569.11.28 · fcheck-v5 · ตาราง ว 281/2563 · ว 1288/2565 · ว 455/2566 · ว 481/2569</div>
 </footer>
 </div>
 
@@ -543,6 +543,68 @@ $("btnAcct").addEventListener("click", () => {
 
 /* ---------- นำเข้าไฟล์สแกน ---------- */
 let pages = [];
+/* ข้อความในไฟล์ PDF (ไฟล์ที่ส่งออกจาก Excel/Word มีชั้นข้อความ) → แยกเป็นบรรทัดตามตำแหน่งแนวตั้ง */
+function textLines(items){
+  const rows = [];
+  for (const it of items) { if (!it.str || !it.str.trim()) continue; const y = it.transform[5], x = it.transform[4];
+    let r = rows.find(r => Math.abs(r.y - y) < 3); if (!r) { r = {y, parts:[]}; rows.push(r); } r.parts.push({x, s:it.str}); }
+  rows.sort((a, b) => b.y - a.y);
+  return rows.map(r => r.parts.sort((a, b) => a.x - b.x).map(q => q.s).join("  ").replace(/\s{3,}/g, "  ").trim());
+}
+const TH_MONTH = ["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
+const TH_MON_S = ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+/* แยกข้อมูล ปร.5 จากบรรทัดข้อความ: แถวค่างาน = มีจำนวนเงินตามด้วยค่า Factor F (1.xxxx) */
+function parsePr5(lines){
+  const money = /\d{1,3}(?:,\d{3})+\.\d{2}|\d+\.\d{2}(?!\d)/g, num = x => parseFloat(x.replace(/,/g, ""));
+  const out = {items:[], name:"", agency:"", date:"", adv:null, ret:null, int:null, vat:null};
+  for (const raw of lines) {
+    const L = thd(raw).replace(/\uFFFD/g, "").replace(/\s*\.\s*(?=\S)/g, ".");
+    let m;
+    if (!out.name && (m = L.match(/สรุปผลการประมาณราคาค่าก่อสร้าง\s+(.+?)(?:\s{2,}แบบ\s*ปร.*)?$/))) out.name = m[1].trim();
+    if (!out.agency && (m = L.match(/^(?:ส่วนราชการ|หน่วยงาน)\s+(.+)$/))) out.agency = m[1].trim();
+    if (!out.date) {
+      const mm = L.match(new RegExp("(\\d{1,2})\\s*(" + TH_MONTH.concat(TH_MON_S).map(x => x.replace(/\./g, "\\.")).join("|") + ")\\s*(?:พ\\.ศ\\.)?\\s*(25\\d\\d)"));
+      if (mm) { let mi = TH_MONTH.indexOf(mm[2]); if (mi < 0) mi = TH_MON_S.indexOf(mm[2]); out.date = `${+mm[3]-543}-${String(mi+1).padStart(2,"0")}-${String(mm[1]).padStart(2,"0")}`; }
+    }
+    if (out.adv == null && (m = L.match(/ล่วงหน้า\D{0,12}?(\d{1,2})\s*%/))) out.adv = +m[1];
+    if (out.ret == null && (m = L.match(/ประกันผลงาน\D{0,12}?(\d{1,2})\s*%/))) out.ret = +m[1];
+    if (out.int == null && (m = L.match(/ดอกเบ.{0,2}ยเงินก.{0,3}\D{0,10}?(\d{1,2}(?:\.\d+)?)\s*%/))) out.int = +m[1];
+    const fm = [...L.matchAll(/(?<![\d.,])([01]\.\d{4})(?![\d])/g)].filter(x => +x[1] >= 1 && +x[1] < 1.7);
+    if (!fm.length) continue;
+    const f = fm[0], before = [...L.slice(0, f.index).matchAll(money)], after = [...L.slice(f.index + f[1].length).matchAll(money)];
+    if (!before.length) continue;
+    const cost = num(before[before.length-1][0]), F = +f[1];
+    if (!(cost >= 1000)) continue;
+    const total = after.length ? num(after[0][0]) : null;
+    const label = L.slice(0, before[before.length-1].index).replace(/^\s*\d+[.)]?\s*/, "").replace(/\s+/g, " ").trim();
+    const work = /สะพาน|ท่อเหลี่ยม/.test(label) ? "สะพานและท่อเหลี่ยม" : /ชลประทาน/.test(label) ? "ชลประทาน" : /อาคาร/.test(label) ? "อาคาร" : /ทาง/.test(label) ? "ทาง" : null;
+    out.items.push({label: label || `รายการที่ ${out.items.length+1}`, work, cost, f:F, total, checked: total != null && Math.abs(cost*F - total) < 1});
+  }
+  return out;
+}
+function applyParsed(d, how){
+  const pick = (x, list, dflt) => x != null && list.includes(String(+x)) ? String(+x) : dflt;
+  S = {p:{name:d.name || S.p.name, agency:d.agency || S.p.agency, date:d.date || "", ver:"auto", adv:pick(d.adv,["0","5","10","15"],"0"), ret:pick(d.ret,["0","5","10"],"0"),
+       int:d.int != null ? String(d.int) : "", vat:S.p.vat, rain:S.p.rain, round:S.p.round, total:false},
+       items:d.items.map(it => ({id:nid(), label:it.label, work:it.work || "อาคาร", cost:it.cost.toFixed(2), f:it.f.toFixed(4)})),
+       sel:null, checks:S.checks, example:false};
+  render(true);
+  const miss = [];
+  if (!d.date) miss.push("วันที่ราคากลาง"); if (d.adv == null) miss.push("% เงินล่วงหน้า"); if (d.ret == null) miss.push("% เงินประกันผลงาน");
+  if (d.items.some(it => !it.work)) miss.push("ประเภทงาน");
+  return `${how}: พบ ${d.items.length} รายการค่างาน` + (miss.length ? ` · ต้องกรอกเอง: ${miss.join(", ")}` : "") + " · ตรวจทานกับต้นฉบับ และระบุแหล่งเงินกับเขตฝนชุกเอง";
+}
+/* OCR ในเครื่อง (ใช้ได้เมื่อมีไฟล์ vendor/tesseract) อ่านเฉพาะตัวเลข */
+let ocrWorker = null;
+async function ocrLines(blobs, msg){
+  if (!window.Tesseract) await new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = "vendor/tesseract/tesseract.min.js"; sc.onload = ok; sc.onerror = () => no(new Error("ไม่มีตัวอ่านภาพในหน้านี้")); document.head.appendChild(sc); });
+  if (!ocrWorker) { msg("กำลังโหลดตัวอ่านภาพ (ครั้งแรกประมาณ 7 MB)…");
+    ocrWorker = await Tesseract.createWorker("eng", 1, {workerPath:"vendor/tesseract/worker.min.js", corePath:"vendor/tesseract/", langPath:"vendor/tesseract/lang", gzip:true});
+    await ocrWorker.setParameters({tessedit_pageseg_mode:"4", tessedit_char_whitelist:"0123456789.,%-", preserve_interword_spaces:"1"}); }
+  const out = [];
+  for (let i = 0; i < blobs.length; i++) { msg(`กำลังอ่านภาพหน้า ${i+1}/${blobs.length}…`); const {data} = await ocrWorker.recognize(blobs[i]); out.push(...data.text.split("\n")); }
+  return out;
+}
 async function renderPdf(file){
   if (!window.pdfjsLib) throw new Error("โหลดตัวอ่าน PDF ไม่สำเร็จ");
   const pdf = await pdfjsLib.getDocument({data:await file.arrayBuffer(), isEvalSupported:false}).promise;
@@ -554,7 +616,9 @@ async function renderPdf(file){
     const ctx = c.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0,0,c.width,c.height);
     await page.render({canvasContext:ctx, viewport:vp}).promise;
     const blob = await new Promise(r => c.toBlob(r, "image/jpeg", 0.85));
-    pages.push({blob, url:URL.createObjectURL(blob), on:true, name:`หน้า ${p}`});
+    let lines = [];
+    try { lines = textLines((await page.getTextContent()).items); } catch(e) {}
+    pages.push({blob, url:URL.createObjectURL(blob), on:true, name:`หน้า ${p}`, lines});
     $("readMsg").textContent = `แปลงหน้า ${p}/${n}…`;
   }
 }
@@ -593,25 +657,38 @@ items ใส่ทุกแถวในส่วนค่างานของ �
 function beToISO(s){ const m = thd(s).match(/(\d{1,2})\s*[\/\-.]\s*(\d{1,2})\s*[\/\-.]\s*(\d{4})/); if (!m) return ""; let y = +m[3]; if (y > 2400) y -= 543; return `${y}-${String(m[2]).padStart(2,"0")}-${String(m[1]).padStart(2,"0")}`; }
 $("readBtn").onclick = async () => {
   const m = $("readMsg"), btn = $("readBtn"); m.classList.remove("err");
-  const sel = pages.filter(p => p.on);
-  const sample = window.claude ? await window.claude.use("sample").catch(() => null) : null;
-  const lim = sample ? await sample.limits().catch(() => null) : null;
-  if (!sample || !lim?.images) { m.classList.add("err"); m.innerHTML = 'หน้านี้ให้ Claude อ่านภาพไม่ได้ ดูภาพด้านบนแล้วกรอกขั้น 2–3 เอง หรือเปิด <a href="'+CLAUDE_URL+'" target="_blank" rel="noopener">โปรแกรมฉบับ claude.ai</a> ซึ่งอ่านให้ได้ (ต้องได้รับแชร์)'; return; }
-  const imgs = sel.slice(0, lim.images.maxCount).map(p => p.blob);
-  btn.disabled = true; m.textContent = `Claude กำลังอ่าน ${imgs.length} หน้า…` + (sel.length > imgs.length ? ` (ส่งได้ครั้งละ ${lim.images.maxCount} หน้า)` : "");
+  const sel = pages.filter(p => p.on), say = t => m.textContent = t;
+  btn.disabled = true;
   try {
-    const d = await sample.json(PROMPT, {images:imgs, modelTier:"complex", cache:false});
-    if (!d || !Array.isArray(d.items) || !d.items.length) throw {message:"ไม่พบรายการค่างานในภาพ"};
-    const s = x => x == null ? "" : String(x), pick = (x, list, dflt) => list.includes(String(+x)) ? String(+x) : dflt;
-    S = {p:{name:s(d.name), agency:s(d.agency), date:beToISO(s(d.date)), ver:"auto", adv:pick(d.adv,["0","5","10","15"],"0"), ret:pick(d.ret,["0","5","10"],"0"),
-         int:s(d.int), vat:d.vat!=null && +d.vat===0 ? "0" : "7", rain:S.p.rain, round:S.p.round, total:false},
-         items:d.items.map(it => ({id:nid(), label:s(it.label), work:WORKS.concat([NOF]).includes(it.work) ? it.work : "อาคาร", cost:s(it.cost), f:it.f == null ? "" : (+it.f).toFixed(4)})),
-         sel:null, checks:S.checks, example:false};
-    render(true);
-    m.textContent = "อ่านเสร็จ ตรวจทานตัวเลขในขั้น 2–3 กับต้นฉบับ และระบุเขตฝนชุกเอง" + (d.notes ? " · ข้อสังเกต: " + d.notes : "");
+    // 1) ไฟล์ที่มีชั้นข้อความ (ส่งออกจาก Excel) อ่านตรงจากไฟล์ แม่นที่สุด
+    const txt = sel.flatMap(p => p.lines || []);
+    if (txt.length) { const d = parsePr5(txt); if (d.items.length) { say(applyParsed(d, "อ่านจากข้อความในไฟล์")); return; } }
+    // 2) ฉบับ claude.ai ให้ Claude อ่านภาพสแกน
+    const sample = window.claude ? await window.claude.use("sample").catch(() => null) : null;
+    const lim = sample ? await sample.limits().catch(() => null) : null;
+    if (sample && lim?.images) {
+      const imgs = sel.slice(0, lim.images.maxCount).map(p => p.blob);
+      say(`Claude กำลังอ่าน ${imgs.length} หน้า…` + (sel.length > imgs.length ? ` (ส่งได้ครั้งละ ${lim.images.maxCount} หน้า)` : ""));
+      const d = await sample.json(PROMPT, {images:imgs, modelTier:"complex", cache:false});
+      if (!d || !Array.isArray(d.items) || !d.items.length) throw {message:"ไม่พบรายการค่างานในภาพ"};
+      const s = x => x == null ? "" : String(x), pick = (x, list, dflt) => list.includes(String(+x)) ? String(+x) : dflt;
+      S = {p:{name:s(d.name), agency:s(d.agency), date:beToISO(s(d.date)), ver:"auto", adv:pick(d.adv,["0","5","10","15"],"0"), ret:pick(d.ret,["0","5","10"],"0"),
+           int:s(d.int), vat:d.vat!=null && +d.vat===0 ? "0" : "7", rain:S.p.rain, round:S.p.round, total:false},
+           items:d.items.map(it => ({id:nid(), label:s(it.label), work:WORKS.concat([NOF]).includes(it.work) ? it.work : "อาคาร", cost:s(it.cost), f:it.f == null ? "" : (+it.f).toFixed(4)})),
+           sel:null, checks:S.checks, example:false};
+      render(true);
+      say("Claude อ่านเสร็จ ตรวจทานตัวเลขในขั้น 2–3 กับต้นฉบับ และระบุเขตฝนชุกเอง" + (d.notes ? " · ข้อสังเกต: " + d.notes : ""));
+      return;
+    }
+    // 3) ภาพสแกน: OCR ในเครื่อง อ่านตัวเลข
+    const lines = await ocrLines(sel.map(p => p.blob), say);
+    const d = parsePr5(lines);
+    if (!d.items.length) throw {message:"ไม่พบแถวที่มีค่างานคู่กับ Factor F ในหน้าที่เลือก ลองเลือกเฉพาะหน้า ปร.5 หรือกรอกเอง"};
+    d.name = ""; d.agency = ""; d.items.forEach((it, i) => { it.label = `รายการที่ ${i+1}`; it.work = null; });
+    say(applyParsed(d, "อ่านจากภาพ (ตัวเลขเท่านั้น)") + " · ชื่อรายการและประเภทงานต้องเลือกเอง");
   } catch(e) {
     m.classList.add("err");
-    m.textContent = e?.code === "not_granted" ? "ไม่ได้อนุญาตให้ส่งภาพให้ Claude กรอกข้อมูลเองได้" : e?.code === "rate_limited" ? "ส่งถี่เกินไป รอสักครู่แล้วลองใหม่" : "อ่านไม่สำเร็จ: " + (e?.message || e?.code || "ไม่ทราบสาเหตุ");
+    m.textContent = e?.code === "not_granted" ? "ไม่ได้อนุญาตให้ส่งภาพให้ Claude กรอกข้อมูลเองได้" : e?.code === "rate_limited" ? "ส่งถี่เกินไป รอสักครู่แล้วลองใหม่" : "อ่านไม่สำเร็จ: " + (e?.message || e?.code || "ไม่ทราบสาเหตุ") + " · ดูภาพแล้วกรอกขั้น 2–3 เองได้";
   } finally { btn.disabled = false; }
 };
 
@@ -621,7 +698,7 @@ render(true);
 <script>
 if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 (function(){
-  if(!window.claude){var h=document.getElementById("scanHint");if(h)h.textContent="แตะรูปหน้าเพื่อดูภาพขยาย แล้วกรอกตัวเลขในขั้น 2–3 เทียบกับภาพ · ปุ่มให้ Claude อ่านใช้ได้เฉพาะโปรแกรมฉบับ claude.ai · ตัวเลขต้องตรวจทานกับต้นฉบับทุกครั้ง";}
+  if(!window.claude){var h=document.getElementById("scanHint");if(h)h.textContent="แตะรูปหน้าเพื่อเลือกหน้า ปร.5 และดูภาพขยาย แล้วกดอ่านตัวเลข · ไฟล์ PDF ที่ส่งออกจาก Excel อ่านได้ครบทั้งชื่อรายการ วันที่ และเงื่อนไข · ไฟล์สแกนอ่านได้เฉพาะตัวเลข (ค่างานและ Factor F) ต้องเลือกประเภทงานและกรอกวันที่เอง · ตรวจทานกับต้นฉบับทุกครั้ง";}
   const bar=document.getElementById("installBar"); let deferred=null;
   const ua=navigator.userAgent;
   const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;

@@ -1,8 +1,8 @@
-# PF-check-app
+# PF-CHECK-APP
 โปรแกรมตรวจสอบ Factor F โดยประยุทธ
 
 ## เปิดใช้งาน / ติดตั้งบนมือถือ
-ลิงก์: https://yutiam15.github.io/PF-check-app/ · คู่มือ: https://yutiam15.github.io/PF-check-app/manual.html
+ลิงก์: https://yutiam15.github.io/PF-CHECK-APP/ · คู่มือ: https://yutiam15.github.io/PF-CHECK-APP/manual.html
 
 - **Android (Chrome):** เปิดลิงก์ ▸ เมนู ⋮ ▸ ติดตั้งแอป / เพิ่มลงในหน้าจอหลัก
 - **iPhone (Safari):** เปิดลิงก์ ▸ ปุ่มแชร์ ▸ เพิ่มไปยังหน้าจอโฮม

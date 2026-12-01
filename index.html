@@ -328,7 +328,7 @@ details[open]{padding-bottom:12px}
 <footer class="app-foot">
   <div class="foot-dev"><b>พัฒนาโปรแกรมโดย นายประยุทธ เอี่ยมสร้อย</b><span>ผู้อำนวยการสำนักตรวจเงินแผ่นดินจังหวัดสิงห์บุรี</span></div>
   <div class="foot-contact">สำนักตรวจเงินแผ่นดินจังหวัดสิงห์บุรี<br>9/120-121 หมู่ที่ 7 ตำบลบางมัญ อำเภอเมืองสิงห์บุรี จังหวัดสิงห์บุรี 16000<br>โทร. 0 3650 7420-1 · ไปรษณีย์อิเล็กทรอนิกส์ sbr@oag.go.th</div>
-  <nav aria-label="ลิงก์ส่วนท้าย"><a href="manual.html">คู่มือการใช้งาน</a><a href="https://yutiam15.github.io/PK-check-app/">โปรแกรมตรวจสอบค่า K</a></nav>
+  <nav aria-label="ลิงก์ส่วนท้าย"><a href="manual.html">คู่มือการใช้งาน</a><a href="install.html">วิธีติดตั้งบนโน้ตบุ๊ก</a><a href="https://yutiam15.github.io/PK-check-app/">โปรแกรมตรวจสอบค่า K</a></nav>
   <div class="ver">เวอร์ชัน 2569.12.01 · ตาราง ว 364/2559 · ว 281/2563 · ว 1288/2565 · ว 455/2566 · ว 481/2569</div>
 </footer>
 </div>
@@ -666,13 +666,13 @@ if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){navigato
   function guide(){
     const mob=/Android|Mobile/i.test(ua), mac=/Macintosh/.test(ua);
     if(/EdgA\//.test(ua)) return '<span>ติดตั้งบน Edge (Android): กดปุ่ม <b>≡</b> มุมขวาล่าง ▸ <b>เพิ่มลงในโทรศัพท์</b> (Add to phone) ▸ <b>ติดตั้ง</b></span>';
-    if(/Edg\//.test(ua)) return '<span>ติดตั้งบน Microsoft Edge: กดปุ่ม <b>⋯</b> มุมขวาบน ▸ <b>เครื่องมือเพิ่มเติม</b> ▸ <b>แอป</b> ▸ <b>ติดตั้งไซต์นี้เป็นแอป</b> (บางรุ่นมีเมนู <b>แอป</b> อยู่ชั้นแรก) · ถ้าไม่มีเมนูนี้ เลือก <b>ปักหมุดไปยังแถบงาน</b> แทน</span>';
+    if(/Edg\//.test(ua)) return '<span>ติดตั้งบน Microsoft Edge: กดปุ่ม <b>⋯</b> มุมขวาบน ▸ <b>เครื่องมือเพิ่มเติม</b> ▸ <b>แอป</b> ▸ <b>ติดตั้งไซต์นี้เป็นแอป</b> (บางรุ่นมีเมนู <b>แอป</b> อยู่ชั้นแรก)</span><a href="install.html">ดูวิธีติดตั้งทีละขั้น</a>';
     if(/OPR\/|Opera/.test(ua)) return '<span>ติดตั้งบน Opera: กดเมนู ▸ <b>เพิ่มไปยัง…/หน้าจอหลัก</b> (ถ้าไม่มีเมนูนี้ ให้เปิดลิงก์ด้วย Chrome หรือ Edge)</span>';
     if(/Firefox|FxiOS/.test(ua)) return mob ? '<span>ติดตั้งบน Firefox: กดปุ่ม <b>⋮</b> ▸ <b>เพิ่มไปยังหน้าจอหลัก</b> ▸ <b>เพิ่ม</b></span>'
-      : '<span>Firefox บนคอมพิวเตอร์ติดตั้งแอปไม่ได้ · เปิดลิงก์นี้ด้วย <b>Chrome</b> หรือ <b>Edge</b> แล้วกดติดตั้ง (ใช้งานบน Firefox ต่อได้ตามปกติ)</span>';
+      : '<span>Firefox บนคอมพิวเตอร์ติดตั้งแอปไม่ได้ · เปิดลิงก์นี้ด้วย <b>Chrome</b> หรือ <b>Edge</b> แล้วกดติดตั้ง</span><a href="install.html">ทำไอคอนลัดบนเดสก์ท็อป</a>';
     if(/Chrome|CriOS/.test(ua)) return mob ? '<span>ติดตั้งบน Chrome: กดปุ่ม <b>⋮</b> มุมขวาบน ▸ <b>เพิ่มลงในหน้าจอหลัก</b> หรือ <b>ติดตั้งแอป</b> ▸ <b>ติดตั้ง</b></span>'
-      : '<span>ติดตั้งบน Google Chrome: กดไอคอน <b>ติดตั้ง</b> ท้ายช่องที่อยู่เว็บ หรือกดปุ่ม <b>⋮</b> มุมขวาบน ▸ <b>แคสต์ บันทึก และแชร์</b> ▸ <b>ติดตั้งหน้าเว็บเป็นแอป</b></span>';
-    if(mac && /Safari/.test(ua)) return '<span>ติดตั้งบน Safari (Mac): เมนู <b>ไฟล์</b> ▸ <b>เพิ่มไปยัง Dock</b> ▸ <b>เพิ่ม</b> (macOS Sonoma ขึ้นไป)</span>';
+      : '<span>ติดตั้งบน Google Chrome: กดไอคอน <b>ติดตั้ง</b> ท้ายช่องที่อยู่เว็บ หรือกดปุ่ม <b>⋮</b> มุมขวาบน ▸ <b>แคสต์ บันทึก และแชร์</b> ▸ <b>ติดตั้งหน้าเว็บเป็นแอป</b></span><a href="install.html">ดูวิธีติดตั้งทีละขั้น</a>';
+    if(mac && /Safari/.test(ua)) return '<span>ติดตั้งบน Safari (Mac): เมนู <b>ไฟล์</b> ▸ <b>เพิ่มไปยัง Dock</b> ▸ <b>เพิ่ม</b> (macOS Sonoma ขึ้นไป)</span><a href="install.html">วิธีอื่น</a>';
     return '<span>ติดตั้งเป็นแอป: กดเมนูของเบราว์เซอร์ ▸ <b>ติดตั้งแอป</b> หรือ <b>เพิ่มลงในหน้าจอหลัก</b> · ถ้าไม่มีเมนูนี้ ให้เปิดลิงก์ด้วย Chrome หรือ Edge</span>';
   }
   addEventListener("beforeinstallprompt",e=>{ if(isSamsung) return; e.preventDefault(); deferred=e; closed=false;

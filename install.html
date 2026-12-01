@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ติดตั้ง PF Check App</title>
+<meta name="description" content="ติดตั้งโปรแกรมตรวจสอบ Factor F บนโน้ตบุ๊กและคอมพิวเตอร์">
+<meta name="theme-color" content="#8B1E24">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<style>
+@font-face{font-family:"Sarabun";src:url(fonts/Sarabun-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Sarabun";src:url(fonts/Sarabun-Bold.ttf) format("truetype");font-weight:600 700;font-display:swap}
+:root{--primary:#8B1E24;--primary-dark:#64151A;--gold:#C5A059;--gold-soft:#F4ECDA;--ivory:#F8F5ED;--card:#FFFFFF;--text:#26364A;--text-2:#5B6779;--border:#E4DCC9;--ok:#15803D;--ok-soft:#E7F4EC;--warn-soft:#FBF1E4;--warn:#B45309}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--primary:#D9686E;--primary-dark:#8B1E24;--gold:#D4B373;--gold-soft:#2C2818;--ivory:#141A24;--card:#1C2431;--text:#ECE6DA;--text-2:#A3AEBE;--border:#334054;--ok:#4ADE80;--ok-soft:#15301F;--warn-soft:#33240F;--warn:#F59E0B;color-scheme:dark}}
+:root[data-theme="dark"]{--primary:#D9686E;--primary-dark:#8B1E24;--gold:#D4B373;--gold-soft:#2C2818;--ivory:#141A24;--card:#1C2431;--text:#ECE6DA;--text-2:#A3AEBE;--border:#334054;--ok:#4ADE80;--ok-soft:#15301F;--warn-soft:#33240F;--warn:#F59E0B;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ivory);color:var(--text);font-family:"Sarabun","Noto Sans Thai",system-ui,sans-serif;font-size:16px;line-height:1.65;padding:16px 16px 40px}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header{background:#8B1E24;color:#fff;border-radius:16px;padding:20px 22px;display:flex;gap:18px;align-items:center;border-bottom:3px solid #C5A059}
+header img{width:84px;height:84px;flex:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
+header small{display:block;color:#C5A059;font-weight:700;letter-spacing:.16em;font-size:.72rem}
+header h1{margin:2px 0 4px;font-size:clamp(1.3rem,4.5vw,1.8rem);line-height:1.3}
+header p{margin:0;color:#F0DCD5;font-size:.95rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 20px}
+.card h2{margin:0 0 6px;font-size:1.15rem;display:flex;gap:10px;align-items:center}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--primary);color:#fff;font-size:.95rem;flex:none}
+.card p{margin:6px 0}
+.hint{color:var(--text-2);font-size:.92rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 22px;border-radius:12px;font:inherit;font-weight:700;font-size:1.05rem;cursor:pointer;text-decoration:none;border:1px solid var(--primary);background:var(--card);color:var(--primary)}
+.btn.pri{background:var(--primary);color:#fff}
+.btn.pri:hover{background:var(--primary-dark)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.status{margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--warn-soft);font-size:.95rem}
+.status.ok{background:var(--ok-soft);color:var(--ok);font-weight:600}
+ol{margin:6px 0;padding-left:22px}
+ol li{margin:4px 0}
+kbd,.k{display:inline-block;padding:0 8px;border:1px solid var(--border);border-bottom-width:2px;border-radius:6px;background:var(--gold-soft);font-family:inherit;font-weight:700;white-space:nowrap}
+details{border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin-top:10px;background:var(--card)}
+details[open]{border-color:var(--gold)}
+summary{cursor:pointer;font-weight:700}
+.here{font-size:.75rem;font-weight:700;background:var(--gold);color:#2A1A0A;border-radius:999px;padding:1px 10px;margin-left:6px;vertical-align:middle}
+footer{text-align:center;color:var(--text-2);font-size:.85rem}
+footer a{color:var(--primary)}
+@media (max-width:520px){header{flex-direction:column;text-align:center}.btn{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img src="icons/pf-logo.webp" alt="PF Factor F" width="84" height="84">
+  <div>
+    <small>PF CHECK APP</small>
+    <h1>ติดตั้งโปรแกรมตรวจสอบ Factor F บนโน้ตบุ๊ก</h1>
+    <p>ใช้ได้กับ Windows และ Mac ผ่าน Microsoft Edge หรือ Google Chrome · ติดตั้งครั้งเดียว เปิดจากไอคอนได้ตลอด</p>
+  </div>
+</header>
+
+<section class="card" aria-labelledby="s1">
+  <h2 id="s1"><span class="num">1</span>กดปุ่มเดียว ติดตั้งเป็นแอป <span class="hint" style="font-weight:400">(วิธีที่ง่ายที่สุด)</span></h2>
+  <div class="row">
+    <button class="btn pri" id="btnInstall" type="button" disabled>⬇ ติดตั้งแอป</button>
+    <a class="btn" href="./">เปิดโปรแกรมเลย</a>
+  </div>
+  <div class="status" id="st">กำลังตรวจว่าเบราว์เซอร์นี้ติดตั้งด้วยปุ่มได้หรือไม่…</div>
+</section>
+
+<section class="card" aria-labelledby="s2">
+  <h2 id="s2"><span class="num">2</span>ติดตั้งจากเมนูของเบราว์เซอร์</h2>
+  <p class="hint">ใช้เมื่อปุ่มในข้อ 1 กดไม่ได้ · เบราว์เซอร์ที่ท่านใช้อยู่จะมีป้าย "เครื่องนี้"</p>
+  <details id="g-edge">
+    <summary>Microsoft Edge</summary>
+    <ol>
+      <li>กดปุ่ม <span class="k">⋯</span> มุมขวาบนของหน้าต่าง</li>
+      <li>เลือก <span class="k">แอป</span> ถ้าไม่เห็น ให้เลือก <span class="k">เครื่องมือเพิ่มเติม</span> ก่อน แล้วจึงเลือก <span class="k">แอป</span></li>
+      <li>เลือก <span class="k">ติดตั้งไซต์นี้เป็นแอป</span> แล้วกด <span class="k">ติดตั้ง</span></li>
+      <li>Edge ถามว่าจะปักหมุดไว้ที่แถบงาน เมนูเริ่ม หรือเดสก์ท็อป ติ๊กที่ต้องการแล้วกด <span class="k">อนุญาต</span></li>
+    </ol>
+    <p class="hint">หรือดูไอคอนรูปสี่เหลี่ยมมีเครื่องหมาย + ท้ายช่องที่อยู่เว็บ เอาเมาส์ไปวาง ถ้าขึ้นว่า "มีแอปพร้อมใช้งาน" ให้กดได้เลย</p>
+  </details>
+  <details id="g-chrome">
+    <summary>Google Chrome</summary>
+    <ol>
+      <li>ดูไอคอน <span class="k">ติดตั้ง</span> (รูปจอมีลูกศรลง) ท้ายช่องที่อยู่เว็บ แล้วกด หรือ</li>
+      <li>กดปุ่ม <span class="k">⋮</span> มุมขวาบน ▸ <span class="k">แคสต์ บันทึก และแชร์</span> ▸ <span class="k">ติดตั้งหน้าเว็บเป็นแอป</span></li>
+      <li>กด <span class="k">ติดตั้ง</span></li>
+    </ol>
+  </details>
+  <details id="g-safari">
+    <summary>Safari บน Mac</summary>
+    <ol>
+      <li>เมนู <span class="k">ไฟล์</span> ▸ <span class="k">เพิ่มไปยัง Dock</span> ▸ <span class="k">เพิ่ม</span> (macOS Sonoma ขึ้นไป)</li>
+    </ol>
+  </details>
+  <details id="g-firefox">
+    <summary>Firefox</summary>
+    <p>Firefox บนคอมพิวเตอร์ติดตั้งแอปไม่ได้ ให้คัดลอกลิงก์ด้านล่างไปเปิดใน Edge หรือ Chrome หรือใช้วิธีที่ 3</p>
+  </details>
+</section>
+
+<section class="card" aria-labelledby="s3">
+  <h2 id="s3"><span class="num">3</span>ไอคอนลัดบนเดสก์ท็อป <span class="hint" style="font-weight:400">(ใช้ได้ทุกเครื่อง แม้เครื่องหน่วยงานปิดการติดตั้งแอป)</span></h2>
+  <p>ดาวน์โหลดไฟล์ไอคอนลัด แล้ววางไว้บนเดสก์ท็อป ดับเบิลคลิกเมื่อต้องการเปิดโปรแกรม</p>
+  <div class="row">
+    <a class="btn" id="dlWin" href="dl/PF-Factor-F.url" download="PF-Factor-F.url">⬇ ไอคอนลัดสำหรับ Windows</a>
+    <a class="btn" id="dlMac" href="dl/PF-Factor-F.webloc" download="PF-Factor-F.webloc">⬇ ไอคอนลัดสำหรับ Mac</a>
+  </div>
+  <ol class="hint">
+    <li>กดปุ่มดาวน์โหลดตามเครื่องของท่าน ถ้าเบราว์เซอร์เตือน ให้กด <span class="k">เก็บไว้</span></li>
+    <li>เปิดโฟลเดอร์ ดาวน์โหลด (Downloads) แล้วลากไฟล์ "PF-Factor-F" ไปวางบนเดสก์ท็อป</li>
+    <li>ดับเบิลคลิกไอคอนเพื่อเปิดโปรแกรม</li>
+  </ol>
+  <p class="hint">วิธีที่ไม่ต้องดาวน์โหลด: เปิดโปรแกรม แล้วลากรูปกุญแจหน้าลิงก์ในช่องที่อยู่เว็บไปวางบนเดสก์ท็อป</p>
+</section>
+
+<section class="card" aria-labelledby="s4">
+  <h2 id="s4">ลิงก์โปรแกรม</h2>
+  <div class="row">
+    <button class="btn" id="btnCopy" type="button">คัดลอกลิงก์โปรแกรม</button>
+    <a class="btn" href="manual.html">คู่มือการใช้งาน</a>
+  </div>
+  <p class="hint" id="link"></p>
+</section>
+
+<footer>พัฒนาโปรแกรมโดย นายประยุทธ เอี่ยมสร้อย ผู้อำนวยการสำนักตรวจเงินแผ่นดินจังหวัดสิงห์บุรี<br>โทร. 0 3650 7420-1 · <a href="mailto:sbr@oag.go.th">sbr@oag.go.th</a></footer>
+</div>
+<script>
+(function(){
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(()=>{});
+  const $ = id => document.getElementById(id), ua = navigator.userAgent;
+  const app = new URL("./", location.href).href;
+  $("link").textContent = app;
+  const st = $("st"), btn = $("btnInstall");
+  const mac = /Macintosh|Mac OS X/.test(ua) && !/iPhone|iPad/.test(ua);
+  const br = /Edg\//.test(ua) ? "edge" : /Firefox/.test(ua) ? "firefox" : /OPR\//.test(ua) ? "" : /Chrome/.test(ua) ? "chrome" : (mac && /Safari/.test(ua)) ? "safari" : "";
+  if (br) { const d = $("g-" + br); d.open = true; d.querySelector("summary").insertAdjacentHTML("beforeend", '<span class="here">เครื่องนี้</span>'); }
+  (mac ? $("dlMac") : $("dlWin")).classList.add("pri");
+  const say = (t, ok) => { st.textContent = t; st.className = "status" + (ok ? " ok" : ""); };
+  if (matchMedia("(display-mode: standalone)").matches) { say("ท่านกำลังเปิดจากแอปที่ติดตั้งแล้ว ไม่ต้องติดตั้งซ้ำ", true); return; }
+  let deferred = null;
+  addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; btn.disabled = false; say("พร้อมติดตั้ง กดปุ่ม \"ติดตั้งแอป\" ด้านบน แล้วกด \"ติดตั้ง\" ในหน้าต่างที่ขึ้นมา", false); st.classList.add("ok"); });
+  btn.onclick = async () => { if (!deferred) return; deferred.prompt(); const r = await deferred.userChoice; deferred = null; btn.disabled = true;
+    say(r.outcome === "accepted" ? "ติดตั้งแล้ว ดูไอคอน \"ตรวจสอบ Factor F\" ที่เมนูเริ่มหรือเดสก์ท็อป" : "ยกเลิกการติดตั้ง โหลดหน้านี้ใหม่เพื่อลองอีกครั้ง", r.outcome === "accepted"); };
+  addEventListener("appinstalled", () => say("ติดตั้งแล้ว ดูไอคอน \"ตรวจสอบ Factor F\" ที่เมนูเริ่มหรือเดสก์ท็อป", true));
+  setTimeout(() => { if (deferred || st.classList.contains("ok")) return;
+    say(br === "firefox" ? "Firefox ติดตั้งแอปไม่ได้ ใช้วิธีที่ 3 หรือเปิดลิงก์นี้ใน Edge หรือ Chrome"
+      : br === "safari" ? "Safari ไม่มีปุ่มติดตั้ง ใช้วิธีที่ 2 (เมนู ไฟล์ ▸ เพิ่มไปยัง Dock) หรือวิธีที่ 3"
+      : "ปุ่มยังกดไม่ได้ อาจเพราะติดตั้งแอปนี้ไว้แล้ว หรือเครื่องหน่วยงานปิดการติดตั้งไว้ · ลองวิธีที่ 2 ถ้าไม่มีเมนูติดตั้ง ใช้วิธีที่ 3", false); }, 2500);
+  $("btnCopy").onclick = () => { const done = () => $("btnCopy").textContent = "คัดลอกแล้ว ✓";
+    try { navigator.clipboard.writeText(app).then(done, () => prompt("คัดลอกลิงก์นี้", app)); } catch (e) { prompt("คัดลอกลิงก์นี้", app); } };
+})();
+</script>
+</body>
+</html>

@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#8B1E24">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-<link rel="alternate icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -51,11 +50,7 @@ h1{font-size:1.5rem;line-height:1.25} h2{font-size:1.1rem} h3{font-size:1rem}
 a{color:var(--primary)}
 svg.ic{width:1.1em;height:1.1em;flex:none;vertical-align:-.15em}
 header.top{background:var(--hero-bg);color:var(--hero-ink);border-radius:var(--radius);padding:18px 18px 16px;display:flex;flex-direction:column;gap:12px;border-bottom:3px solid var(--gold);box-shadow:var(--shadow);position:relative}
-header.top .emblem{position:absolute;top:14px;right:14px;width:120px;height:auto;background:#fff;border-radius:12px;padding:6px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
-@media (max-width:560px){header.top .emblem{width:84px;padding:4px;border-radius:9px}}
 .f output.auto{display:block;padding:10px 12px;border:1px dashed var(--gold);border-radius:10px;background:rgba(201,162,75,.08);font-weight:700;color:var(--navy)}
-header.top:has(.emblem) .brand{padding-right:132px}
-@media (max-width:560px){header.top:has(.emblem) .brand{padding-right:92px}}
 details.more{padding:0 16px}
 details.more>summary{font-size:1rem;min-height:52px}
 details.more[open]{padding-bottom:16px;display:flex;flex-direction:column;gap:12px}
@@ -64,7 +59,11 @@ details.more[open]{padding-bottom:16px;display:flex;flex-direction:column;gap:12
 .foot-dev span,.foot-contact{color:var(--hero-mute);font-size:.88rem}
 .foot-contact:empty{display:none}
 header.top::before{content:"";position:absolute;left:18px;right:18px;top:10px;height:1px;background:var(--gold);opacity:.55}
-.brand{display:flex;gap:14px;align-items:center;padding-top:6px}
+.brand{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"logo txt emb";gap:18px;align-items:center;padding-top:8px}
+.brand .plogo{grid-area:logo;width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
+.brand > div{grid-area:txt;min-width:0}
+.brand .emblem{grid-area:emb;height:96px;width:auto;background:#fff;border-radius:14px;padding:6px 8px;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+@media (max-width:640px){.brand{grid-template-columns:auto 1fr;grid-template-areas:"logo emb" "txt txt";row-gap:10px}.brand .plogo{width:76px;height:76px}.brand .emblem{height:76px;justify-self:end;padding:5px 6px;border-radius:12px}header.top h1{font-size:1.45rem}}
 .logo{width:52px;height:52px;flex:none;border-radius:12px;background:var(--hero-deep);border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold)}
 .logo svg{width:30px;height:30px}
 .app-code{font-family:var(--f-num);font-size:.72rem;font-weight:700;letter-spacing:.18em;color:var(--gold)}
@@ -73,6 +72,21 @@ header.top h1{color:var(--hero-ink);font-size:clamp(1.3rem,5vw,1.85rem)}
 header.top .lead{margin:0;color:var(--hero-mute);font-size:.9rem;max-width:72ch}
 header.top .lead b{color:var(--hero-ink);font-weight:600}
 .actions{display:flex;flex-wrap:wrap;gap:8px}
+.inrow{display:flex;gap:8px;align-items:stretch}.inrow input{flex:1;font-variant-numeric:tabular-nums}
+.calcbtn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;flex:none;background:var(--gold-soft);border-color:var(--gold);color:var(--primary)}.calcbtn svg{width:20px;height:20px}
+.echo{font-size:.8rem;font-weight:500;color:var(--text-2);min-height:1.2em;font-variant-numeric:tabular-nums}
+dialog.calc{margin:auto;inset:0;max-height:calc(100dvh - 24px);overflow:auto;white-space:normal;font-size:15px;line-height:1.5;letter-spacing:normal;text-align:left;border:1px solid var(--gold);border-radius:18px;padding:0;width:min(360px,calc(100vw - 24px));background:var(--card);color:var(--text);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+dialog.calc[open]{display:flex;flex-direction:column}
+dialog.calc::backdrop{background:rgba(20,15,15,.55)}
+.calc .ch{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--hero-bg);color:#fff;border-radius:17px 17px 0 0}.calc .ch b{font-size:1rem}
+.calc .ch button{min-height:36px;min-width:36px;padding:2px 10px;background:transparent;border-color:rgba(255,255,255,.5);color:#fff}
+.calc .scr{margin:12px 14px 8px;padding:10px 12px;border-radius:12px;background:var(--neutral-soft);text-align:right;font-variant-numeric:tabular-nums;font-family:var(--f-num)}
+.calc .ex{min-height:1.3em;font-size:.9rem;color:var(--text-2);word-break:break-all}.calc .rs{font-size:1.75rem;font-weight:700;color:var(--text);word-break:break-all;line-height:1.25}
+.calc .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:4px 14px 10px}
+.calc .keys button{min-height:52px;font-size:1.25rem;font-family:var(--f-num);border-color:var(--border);color:var(--text)}
+.calc .keys .op{background:var(--gold-soft);border-color:var(--gold);color:var(--primary)}.calc .keys .eq{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}.calc .keys .fn{color:var(--danger)}
+.calc .cf{display:flex;gap:8px;padding:0 14px 14px}.calc .cf button{flex:1}
+.calc .note{padding:0 14px 12px;margin:0;font-size:.8rem;color:var(--text-2)}
 header.top button{min-height:44px;border-radius:10px;padding:8px 16px;font-weight:600;font-size:.92rem;background:#FFFFFF;color:#8B1E24;border:1px solid #FFFFFF}
 header.top button:hover{background:#F8F5ED}
 header.top .manbtn{min-height:44px;border-radius:10px;padding:8px 16px;font-weight:600;font-size:.92rem;display:inline-flex;align-items:center;gap:6px;background:transparent;color:var(--hero-ink);border:1px solid var(--gold);text-decoration:none}
@@ -195,8 +209,9 @@ details[open]{padding-bottom:12px}
   .summary{grid-template-columns:1.6fr 1fr 1fr 1fr}
   .tile.main{grid-column:auto}
   header.top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:28px}
-  header.top .lead{grid-column:1}
-  header.top .actions{grid-column:2;grid-row:1/3;justify-content:flex-end}
+  header.top .brand{grid-column:1/-1}
+  header.top .lead{grid-column:1;grid-row:2}
+  header.top .actions{grid-column:2;grid-row:2;justify-content:flex-end}
 }
 @media (max-width:420px){.support-row{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -208,14 +223,14 @@ details[open]{padding-bottom:12px}
 <div class="wrap">
 <div id="installBar" class="install" hidden></div>
 <header class="top">
-  <img class="emblem" src="icons/sao-151.jpg" alt="151 ปี สำนักงานการตรวจเงินแผ่นดิน" onerror="this.remove()">
   <div class="brand">
-    <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 8.5h6M9 8.5v8M9 12.5h4.5"/></svg></span>
+    <img class="plogo" src="icons/pf-logo.webp" alt="PF Factor F" width="96" height="96">
     <div>
       <div class="app-code">PF CHECK APP</div>
       <h1>โปรแกรมตรวจสอบ Factor F</h1>
       <div class="tagline">DIGITAL AUDIT &amp; GOOD GOVERNANCE</div>
     </div>
+    <img class="emblem" src="icons/sao-151.jpg" alt="151 ปี สำนักงานการตรวจเงินแผ่นดิน" onerror="this.remove()">
   </div>
   <p class="lead"><b>ตรวจ Factor F ในเอกสารราคากลาง เทียบตารางกรมบัญชีกลาง (ว 364/2559 – ว 481/2569)</b><br>กรอกวันที่ราคากลาง ประเภทงาน เงื่อนไข ค่างานต้นทุน และ Factor F ที่หน่วยรับตรวจใช้ แล้วดูผลได้ทันที</p>
   <div class="actions">
@@ -238,7 +253,7 @@ details[open]{padding-bottom:12px}
     <label class="f">เงินประกันผลงานหัก<select id="p_ret"><option value="0">0%</option><option value="5">5%</option><option value="10">10%</option></select></label>
     <label class="f">แหล่งเงิน / VAT<select id="p_vat"><option value="7">งบประมาณ เสีย VAT 7% (ช่อง Factor F)</option><option value="0">เงินกู้/แหล่งที่ไม่ต้องเสีย VAT (ช่อง รวมในรูป Factor)</option></select></label>
     <label class="f" id="rainWrap">เขตฝนชุก (งานทาง/ชลประทาน)<select id="p_rain"><option value="0">พื้นที่ปกติ</option><option value="1">ฝนชุก 1</option><option value="2">ฝนชุก 2</option></select></label>
-    <label class="f">ค่างานต้นทุน (บาท)<input id="q_cost" type="text" inputmode="decimal" placeholder="เช่น 8,450,000.00"></label>
+    <div class="f"><label for="q_cost">ค่างานต้นทุน (บาท)</label><div class="inrow"><input id="q_cost" type="text" inputmode="decimal" placeholder="เช่น 8,450,000.00" autocomplete="off"><button id="btnCalc" class="calcbtn" type="button" aria-label="เปิดเครื่องคิดเลข" title="เครื่องคิดเลข"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8 6.5h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5v3.5M8.5 18h.01M12 18h.01"/></svg><span>คิดเลข</span></button></div><span class="echo" id="q_costEcho"></span></div>
     <label class="f">Factor F ที่หน่วยรับตรวจใช้<input id="q_f" type="text" inputmode="decimal" placeholder="เช่น 1.2929"></label>
   </div>
   <div class="base" id="verBox"></div>
@@ -296,6 +311,20 @@ details[open]{padding-bottom:12px}
 </details>
 
 
+<dialog class="calc" id="calcDlg" aria-labelledby="calcT">
+  <div class="ch"><b id="calcT">เครื่องคิดเลข</b><button type="button" id="calcX" aria-label="ปิด">✕</button></div>
+  <div class="scr"><div class="ex" id="calcEx"></div><div class="rs" id="calcRs" aria-live="polite">0</div></div>
+  <div class="keys">
+    <button type="button" class="fn" data-c="C">C</button><button type="button" class="fn" data-c="BS" aria-label="ลบตัวท้าย">⌫</button><button type="button" class="op" data-c="(">(</button><button type="button" class="op" data-c=")">)</button>
+    <button type="button" data-c="7">7</button><button type="button" data-c="8">8</button><button type="button" data-c="9">9</button><button type="button" class="op" data-c="/" aria-label="หาร">÷</button>
+    <button type="button" data-c="4">4</button><button type="button" data-c="5">5</button><button type="button" data-c="6">6</button><button type="button" class="op" data-c="*" aria-label="คูณ">×</button>
+    <button type="button" data-c="1">1</button><button type="button" data-c="2">2</button><button type="button" data-c="3">3</button><button type="button" class="op" data-c="-" aria-label="ลบ">−</button>
+    <button type="button" data-c="0">0</button><button type="button" data-c=".">.</button><button type="button" class="eq" data-c="=">=</button><button type="button" class="op" data-c="+" aria-label="บวก">+</button>
+  </div>
+  <p class="note">พิมพ์จากแป้นพิมพ์ได้ ผลลัพธ์มีคอมมาและทศนิยม 2 ตำแหน่ง</p>
+  <div class="cf"><button type="button" id="calcCancel">ปิด</button><button type="button" class="pri" id="calcUse">ใส่เป็นค่างานต้นทุน</button></div>
+</dialog>
+
 <footer class="app-foot">
   <div class="foot-dev"><b>พัฒนาโปรแกรมโดย นายประยุทธ เอี่ยมสร้อย</b><span>ผู้อำนวยการสำนักตรวจเงินแผ่นดินจังหวัดสิงห์บุรี</span></div>
   <div class="foot-contact">สำนักตรวจเงินแผ่นดินจังหวัดสิงห์บุรี<br>9/120-121 หมู่ที่ 7 ตำบลบางมัญ อำเภอเมืองสิงห์บุรี จังหวัดสิงห์บุรี 16000<br>โทร. 0 3650 7420-1 · ไปรษณีย์อิเล็กทรอนิกส์ sbr@oag.go.th</div>
@@ -315,6 +344,7 @@ const CLAUDE_URL = "https://claude.ai/artifact/2DTn1ZKBuXSpc8db2DMNhp";
 const WORKS = ["อาคาร","ทาง","สะพานและท่อเหลี่ยม","ชลประทาน"], NOF = "ไม่ใช้ Factor F";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const thd = s => String(s ?? "").replace(/[๐-๙]/g, c => "๐๑๒๓๔๕๖๗๘๙".indexOf(c));
+const fmtB = s => { if (s == null || String(s).trim() === "") return ""; const n = num(s); return Number.isFinite(n) ? n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}) : String(s); };
 const num = s => { const v = parseFloat(thd(s).replace(/[,\s฿]|บาท/g,"")); return Number.isFinite(v) ? v : NaN; };
 const money = n => Number.isFinite(n) ? n.toLocaleString("th-TH",{minimumFractionDigits:2,maximumFractionDigits:2}) : "–";
 const f4 = n => Number.isFinite(n) ? n.toFixed(4) : "–";
@@ -442,7 +472,7 @@ function renderTable(){
   const body = LAST.map(e => { const it = e.it; return `<tr data-r="${it.id}" class="click${S.sel===it.id?" sel":""}">
     <td><input class="nm" data-k="label" value="${esc(it.label)}" aria-label="รายการ"></td>
     <td><select data-k="work" aria-label="ประเภทงาน">${opts(it.work)}</select></td>
-    <td class="n"><input class="amt" data-k="cost" value="${esc(it.cost)}" inputmode="decimal" aria-label="ค่างานต้นทุน"></td>
+    <td class="n"><input class="amt" data-k="cost" value="${esc(fmtB(it.cost))}" inputmode="decimal" aria-label="ค่างานต้นทุน"></td>
     <td class="n"><input class="ff" data-k="f" value="${esc(it.f)}" inputmode="decimal" aria-label="Factor F หน่วยงาน"></td>
     <td class="n"><b>${e.Fx!=null?f4(e.Fx):"–"}</b></td>
     <td class="n">${e.diff!=null?(e.diff>0?"+":"")+f4(e.diff):"–"}</td>
@@ -506,7 +536,7 @@ function firstItem(){ if (!S.items.length) S.items.push({id:nid(),label:"",work:
 function syncQuick(){
   const it = S.items[0] || {work:"อาคาร", cost:"", f:""}, act = document.activeElement;
   const set = (id, v) => { const el = $(id); if (el !== act && el.value !== v) el.value = v; };
-  set("q_work", WORKS.includes(it.work) ? it.work : "อาคาร"); set("q_cost", it.cost || ""); set("q_f", it.f || "");
+  set("q_work", WORKS.includes(it.work) ? it.work : "อาคาร"); set("q_cost", fmtB(it.cost)); costEcho(); set("q_f", it.f || "");
   $("rainWrap").hidden = !S.items.some(x => x.work === "ทาง" || x.work === "ชลประทาน");
 }
 function renderQuick(){
@@ -528,6 +558,46 @@ function renderQuick(){
   const it = firstItem(), k = {q_work:"work", q_cost:"cost", q_f:"f"}[id];
   it[k] = e.target.value; if (!it.label) it.label = "รายการที่ 1"; S.sel = it.id; S.example = false; render(false);
 }));
+function costEcho(){ const v = $("q_cost").value, n = num(v); $("q_costEcho").textContent = v.trim() && Number.isFinite(n) ? `= ${fmtB(n)} บาท` : (v.trim() ? "ตัวเลขไม่ถูกต้อง" : ""); }
+$("q_cost").addEventListener("input", costEcho);
+$("q_cost").addEventListener("blur", e => { const f = fmtB(e.target.value); if (f !== e.target.value) { e.target.value = f; e.target.dispatchEvent(new Event("input")); } });
+/* ---------- เครื่องคิดเลข ---------- */
+const CALC = {ex:"", fresh:false};
+function calcEval(src){
+  const t = src.replace(/,/g,"").match(/\d*\.?\d+|[-+*/()]/g) || []; let i = 0;
+  const peek = () => t[i], next = () => t[i++];
+  function prim(){ const k = next(); if (k === "(") { const v = expr(); if (next() !== ")") throw 0; return v; } if (k === "-") return -prim(); if (k === "+") return prim(); const v = parseFloat(k); if (!Number.isFinite(v)) throw 0; return v; }
+  function term(){ let v = prim(); while (peek() === "*" || peek() === "/") { const o = next(), r = prim(); v = o === "*" ? v * r : v / r; } return v; }
+  function expr(){ let v = term(); while (peek() === "+" || peek() === "-") { const o = next(), r = term(); v = o === "+" ? v + r : v - r; } return v; }
+  if (!t.length) return 0; const v = expr(); if (i < t.length || !Number.isFinite(v)) throw 0; return Math.round(v * 100) / 100;
+}
+const calcShow = s => s.replace(/\d*\.?\d+/g, m => { const [a, b] = m.split("."); return (a ? Number(a).toLocaleString("en-US") : "0") + (b !== undefined ? "." + b : ""); }).replace(/\*/g," × ").replace(/\//g," ÷ ").replace(/\+/g," + ").replace(/(\d|\))-/g,"$1 − ");
+function calcDraw(done){
+  $("calcEx").textContent = done ? calcShow(CALC.ex) + " =" : calcShow(CALC.ex);
+  let r = ""; try { r = fmtB(calcEval(CALC.ex)); } catch(e) { r = done ? "ผิดรูปแบบ" : $("calcRs").dataset.last || "0"; }
+  if (!done && r !== "ผิดรูปแบบ") $("calcRs").dataset.last = r;
+  $("calcRs").textContent = CALC.ex ? r : "0";
+}
+function calcKey(c){
+  if (CALC.fresh && /^[0-9.(]$/.test(c)) CALC.ex = ""; CALC.fresh = false;
+  if (c === "C") CALC.ex = ""; else if (c === "BS") CALC.ex = CALC.ex.slice(0,-1);
+  else if (c === "=") { try { const v = calcEval(CALC.ex); CALC.ex = String(v); CALC.fresh = true; } catch(e) { calcDraw(true); return; } }
+  else if (/[-+*/]/.test(c) && /[-+*/]$/.test(CALC.ex)) CALC.ex = CALC.ex.slice(0,-1) + c;
+  else CALC.ex += c;
+  calcDraw(false);
+}
+$("btnCalc").onclick = () => { const n = num($("q_cost").value); CALC.ex = Number.isFinite(n) ? String(n) : ""; CALC.fresh = true; calcDraw(false); const d = $("calcDlg"); if (d.showModal) d.showModal(); else d.setAttribute("open",""); };
+const calcClose = () => { const d = $("calcDlg"); if (d.close) d.close(); else d.removeAttribute("open"); };
+$("calcX").onclick = calcClose; $("calcCancel").onclick = calcClose;
+$("calcDlg").addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (b) calcKey(b.dataset.c); });
+$("calcDlg").addEventListener("keydown", e => {
+  const k = e.key, map = {Enter:"=", "=":"=", Backspace:"BS", Delete:"C", x:"*", X:"*", "×":"*", "÷":"/", ",":""};
+  if (/^[0-9.+\-*/()]$/.test(k) || k in map) { e.preventDefault(); const c = k in map ? map[k] : k; if (c) calcKey(c); }
+});
+$("calcUse").onclick = () => {
+  let v; try { v = calcEval(CALC.ex); } catch(e) { calcDraw(true); return; }
+  const el = $("q_cost"); el.value = fmtB(v); el.dispatchEvent(new Event("input")); calcClose(); el.focus();
+};
 /* ---------- เหตุการณ์ ---------- */
 const PF = {p_date:"date",p_ver:"ver",p_adv:"adv",p_ret:"ret",p_vat:"vat",p_rain:"rain",p_round:"round"};
 Object.keys(PF).forEach(id => ["change","input"].forEach(ev => $(id).addEventListener(ev, e => { if (S.p[PF[id]] === e.target.value) return; S.p[PF[id]] = e.target.value; S.example = false; render(false); })));

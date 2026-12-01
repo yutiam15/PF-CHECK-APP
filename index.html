@@ -666,7 +666,7 @@ if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){navigato
   function guide(){
     const mob=/Android|Mobile/i.test(ua), mac=/Macintosh/.test(ua);
     if(/EdgA\//.test(ua)) return '<span>ติดตั้งบน Edge (Android): กดปุ่ม <b>≡</b> มุมขวาล่าง ▸ <b>เพิ่มลงในโทรศัพท์</b> (Add to phone) ▸ <b>ติดตั้ง</b></span>';
-    if(/Edg\//.test(ua)) return '<span>ติดตั้งบน Microsoft Edge: กดปุ่ม <b>⋯</b> มุมขวาบน ▸ <b>แอป</b> ▸ <b>ติดตั้งไซต์นี้เป็นแอป</b> ▸ <b>ติดตั้ง</b></span>';
+    if(/Edg\//.test(ua)) return '<span>ติดตั้งบน Microsoft Edge: กดปุ่ม <b>⋯</b> มุมขวาบน ▸ <b>เครื่องมือเพิ่มเติม</b> ▸ <b>แอป</b> ▸ <b>ติดตั้งไซต์นี้เป็นแอป</b> (บางรุ่นมีเมนู <b>แอป</b> อยู่ชั้นแรก) · ถ้าไม่มีเมนูนี้ เลือก <b>ปักหมุดไปยังแถบงาน</b> แทน</span>';
     if(/OPR\/|Opera/.test(ua)) return '<span>ติดตั้งบน Opera: กดเมนู ▸ <b>เพิ่มไปยัง…/หน้าจอหลัก</b> (ถ้าไม่มีเมนูนี้ ให้เปิดลิงก์ด้วย Chrome หรือ Edge)</span>';
     if(/Firefox|FxiOS/.test(ua)) return mob ? '<span>ติดตั้งบน Firefox: กดปุ่ม <b>⋮</b> ▸ <b>เพิ่มไปยังหน้าจอหลัก</b> ▸ <b>เพิ่ม</b></span>'
       : '<span>Firefox บนคอมพิวเตอร์ติดตั้งแอปไม่ได้ · เปิดลิงก์นี้ด้วย <b>Chrome</b> หรือ <b>Edge</b> แล้วกดติดตั้ง (ใช้งานบน Firefox ต่อได้ตามปกติ)</span>';

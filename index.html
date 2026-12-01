@@ -662,9 +662,21 @@ if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){navigato
   else if(isLine) show('<span>เปิดจาก LINE ติดตั้งแอปไม่ได้</span><a href="'+self+'?openExternalBrowser=1">เปิดใน '+(isIOS?"Safari":"Chrome")+' เพื่อติดตั้ง</a>');
   else if(inApp) show('<span>หน้านี้เปิดอยู่ในแอปอื่น ติดตั้งไม่ได้ · กดเมนู ⋯ มุมจอ แล้วเลือก <b>เปิดในเบราว์เซอร์ / Open in Chrome หรือ Safari</b></span>');
   else if(isIOS) show('<span>ติดตั้งบน iPhone/iPad: กดปุ่ม <b>แชร์</b> (สี่เหลี่ยมมีลูกศรขึ้น) ▸ เลื่อนลงเลือก <b>เพิ่มไปยังหน้าจอโฮม</b> ▸ กด <b>เพิ่ม</b></span>');
-  else show('<span>ติดตั้งเป็นแอป: กดเมนู <b>⋮</b> ของเบราว์เซอร์ ▸ <b>ติดตั้งแอป</b> หรือ <b>เพิ่มลงในหน้าจอหลัก</b></span>');
+  else show(guide());
+  function guide(){
+    const mob=/Android|Mobile/i.test(ua), mac=/Macintosh/.test(ua);
+    if(/EdgA\//.test(ua)) return '<span>ติดตั้งบน Edge (Android): กดปุ่ม <b>≡</b> มุมขวาล่าง ▸ <b>เพิ่มลงในโทรศัพท์</b> (Add to phone) ▸ <b>ติดตั้ง</b></span>';
+    if(/Edg\//.test(ua)) return '<span>ติดตั้งบน Microsoft Edge: กดปุ่ม <b>⋯</b> มุมขวาบน ▸ <b>แอป</b> ▸ <b>ติดตั้งไซต์นี้เป็นแอป</b> ▸ <b>ติดตั้ง</b></span>';
+    if(/OPR\/|Opera/.test(ua)) return '<span>ติดตั้งบน Opera: กดเมนู ▸ <b>เพิ่มไปยัง…/หน้าจอหลัก</b> (ถ้าไม่มีเมนูนี้ ให้เปิดลิงก์ด้วย Chrome หรือ Edge)</span>';
+    if(/Firefox|FxiOS/.test(ua)) return mob ? '<span>ติดตั้งบน Firefox: กดปุ่ม <b>⋮</b> ▸ <b>เพิ่มไปยังหน้าจอหลัก</b> ▸ <b>เพิ่ม</b></span>'
+      : '<span>Firefox บนคอมพิวเตอร์ติดตั้งแอปไม่ได้ · เปิดลิงก์นี้ด้วย <b>Chrome</b> หรือ <b>Edge</b> แล้วกดติดตั้ง (ใช้งานบน Firefox ต่อได้ตามปกติ)</span>';
+    if(/Chrome|CriOS/.test(ua)) return mob ? '<span>ติดตั้งบน Chrome: กดปุ่ม <b>⋮</b> มุมขวาบน ▸ <b>เพิ่มลงในหน้าจอหลัก</b> หรือ <b>ติดตั้งแอป</b> ▸ <b>ติดตั้ง</b></span>'
+      : '<span>ติดตั้งบน Google Chrome: กดไอคอน <b>ติดตั้ง</b> ท้ายช่องที่อยู่เว็บ หรือกดปุ่ม <b>⋮</b> มุมขวาบน ▸ <b>แคสต์ บันทึก และแชร์</b> ▸ <b>ติดตั้งหน้าเว็บเป็นแอป</b></span>';
+    if(mac && /Safari/.test(ua)) return '<span>ติดตั้งบน Safari (Mac): เมนู <b>ไฟล์</b> ▸ <b>เพิ่มไปยัง Dock</b> ▸ <b>เพิ่ม</b> (macOS Sonoma ขึ้นไป)</span>';
+    return '<span>ติดตั้งเป็นแอป: กดเมนูของเบราว์เซอร์ ▸ <b>ติดตั้งแอป</b> หรือ <b>เพิ่มลงในหน้าจอหลัก</b> · ถ้าไม่มีเมนูนี้ ให้เปิดลิงก์ด้วย Chrome หรือ Edge</span>';
+  }
   addEventListener("beforeinstallprompt",e=>{ if(isSamsung) return; e.preventDefault(); deferred=e; closed=false;
-    show('<span>ติดตั้ง "ตรวจสอบ Factor F" ไว้ในเครื่อง ใช้ได้โดยไม่ต้องต่อเน็ต</span><button class="pri" type="button" id="btnInstall">ติดตั้งแอป</button>');
+    show('<span>ติดตั้ง "ตรวจสอบ Factor F" ไว้ในเครื่อง ใช้ได้โดยไม่ต้องต่อเน็ต · กดปุ่มนี้ได้เลย</span><button class="pri" type="button" id="btnInstall">ติดตั้งแอป</button>');
     document.getElementById("btnInstall").onclick=async()=>{ deferred.prompt(); const r=await deferred.userChoice; deferred=null;
       if(r.outcome==="accepted") show('<span>ติดตั้งแล้ว ดูไอคอน "ตรวจสอบ Factor F" ที่หน้าจอหลัก</span>'); }; });
   addEventListener("appinstalled",()=>show('<span>ติดตั้งแล้ว ดูไอคอน "ตรวจสอบ Factor F" ที่หน้าจอหลัก</span>'));

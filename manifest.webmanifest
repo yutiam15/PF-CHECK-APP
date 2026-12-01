@@ -1,7 +1,7 @@
 {
   "name": "โปรแกรมตรวจสอบ Factor F",
   "short_name": "ตรวจสอบ Factor F",
-  "description": "ตรวจ Factor F ในแบบ ปร.5 เทียบตารางกรมบัญชีกลาง ว 481/2569 และ ว 455/2566",
+  "description": "ตรวจ Factor F ในเอกสารราคากลาง เทียบตารางกรมบัญชีกลาง ว 364/2559 – ว 481/2569",
   "lang": "th",
   "id": "./",
   "start_url": "./index.html",

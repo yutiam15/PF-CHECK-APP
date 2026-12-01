@@ -51,8 +51,11 @@ h1{font-size:1.5rem;line-height:1.25} h2{font-size:1.1rem} h3{font-size:1rem}
 a{color:var(--primary)}
 svg.ic{width:1.1em;height:1.1em;flex:none;vertical-align:-.15em}
 header.top{background:var(--hero-bg);color:var(--hero-ink);border-radius:var(--radius);padding:18px 18px 16px;display:flex;flex-direction:column;gap:12px;border-bottom:3px solid var(--gold);box-shadow:var(--shadow);position:relative}
-header.top .emblem{position:absolute;top:16px;right:16px;width:64px;height:64px;object-fit:contain;border-radius:50%}
-header.top:has(.emblem) .brand{padding-right:76px}
+header.top .emblem{position:absolute;top:14px;right:14px;width:120px;height:auto;background:#fff;border-radius:12px;padding:6px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+@media (max-width:560px){header.top .emblem{width:84px;padding:4px;border-radius:9px}}
+.f output.auto{display:block;padding:10px 12px;border:1px dashed var(--gold);border-radius:10px;background:rgba(201,162,75,.08);font-weight:700;color:var(--navy)}
+header.top:has(.emblem) .brand{padding-right:132px}
+@media (max-width:560px){header.top:has(.emblem) .brand{padding-right:92px}}
 details.more{padding:0 16px}
 details.more>summary{font-size:1rem;min-height:52px}
 details.more[open]{padding-bottom:16px;display:flex;flex-direction:column;gap:12px}
@@ -83,7 +86,7 @@ header.top .manbtn{min-height:44px;border-radius:10px;padding:8px 16px;font-weig
 .sec-label{font-family:var(--f-num);font-size:.66rem;font-weight:700;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
 .hint{color:var(--text-2);font-size:.88rem;margin:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px 16px}
-label.f{display:flex;flex-direction:column;gap:6px;font-size:.88rem;font-weight:600;color:var(--navy);min-width:0}
+label.f,div.f{display:flex;flex-direction:column;gap:6px;font-size:.88rem;font-weight:600;color:var(--navy);min-width:0}
 input,select,textarea{font:inherit;font-size:16px;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:10px;min-width:0}
 input,select{padding:10px 12px;width:100%;min-height:44px}
 input:hover,select:hover{border-color:var(--gold)}
@@ -205,7 +208,7 @@ details[open]{padding-bottom:12px}
 <div class="wrap">
 <div id="installBar" class="install" hidden></div>
 <header class="top">
-  <img class="emblem" src="icons/sao-emblem.png" alt="ตราสัญลักษณ์สำนักงานการตรวจเงินแผ่นดิน" onerror="this.remove()">
+  <img class="emblem" src="icons/sao-151.jpg" alt="151 ปี สำนักงานการตรวจเงินแผ่นดิน" onerror="this.remove()">
   <div class="brand">
     <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 8.5h6M9 8.5v8M9 12.5h4.5"/></svg></span>
     <div>
@@ -214,7 +217,7 @@ details[open]{padding-bottom:12px}
       <div class="tagline">DIGITAL AUDIT &amp; GOOD GOVERNANCE</div>
     </div>
   </div>
-  <p class="lead"><b>ตรวจ Factor F ในแบบ ปร.5 เทียบตารางกรมบัญชีกลาง (ว 364/2559 – ว 481/2569)</b><br>กรอกวันที่ราคากลาง ประเภทงาน เงื่อนไข ค่างานต้นทุน และ Factor F ที่หน่วยรับตรวจใช้ แล้วดูผลได้ทันที</p>
+  <p class="lead"><b>ตรวจ Factor F ในเอกสารราคากลาง เทียบตารางกรมบัญชีกลาง (ว 364/2559 – ว 481/2569)</b><br>กรอกวันที่ราคากลาง ประเภทงาน เงื่อนไข ค่างานต้นทุน และ Factor F ที่หน่วยรับตรวจใช้ แล้วดูผลได้ทันที</p>
   <div class="actions">
     <button id="btnSample" type="button">โหลดตัวอย่าง</button>
     <button id="btnClear" type="button">ล้างข้อมูล</button>
@@ -226,9 +229,10 @@ details[open]{padding-bottom:12px}
 
 <section class="panel quick" aria-labelledby="qTitle">
   <div class="phead"><h2 id="qTitle">กรอกข้อมูลเพื่อตรวจ Factor F</h2><span class="sec-label">Quick Check</span></div>
-  <p class="hint">กรอกเฉพาะข้อมูลจาก ปร.5 ของหน่วยรับตรวจ ผลตรวจขึ้นทันทีด้านล่าง</p>
+  <p class="hint">กรอกเฉพาะข้อมูลจากเอกสารราคากลางของหน่วยรับตรวจ ผลตรวจขึ้นทันทีด้านล่าง</p>
   <div class="grid">
     <label class="f">วันที่คำนวณ/เห็นชอบราคากลาง<input id="p_date" type="date"></label>
+    <div class="f">อัตราดอกเบี้ย (เลือกให้อัตโนมัติ)<output id="q_int" class="auto">–</output></div>
     <label class="f">ประเภทงาน<select id="q_work"></select></label>
     <label class="f">เงินค่าจ้างล่วงหน้า<select id="p_adv"><option value="0">0%</option><option value="5">5%</option><option value="10">10%</option><option value="15">15%</option></select></label>
     <label class="f">เงินประกันผลงานหัก<select id="p_ret"><option value="0">0%</option><option value="5">5%</option><option value="10">10%</option></select></label>
@@ -240,23 +244,20 @@ details[open]{padding-bottom:12px}
   <div class="base" id="verBox"></div>
   <div id="quickRes" class="qres" aria-live="polite"></div>
   <details>
-    <summary>ตัวเลือกเพิ่มเติม (ฉบับตาราง · วิธีทศนิยม · ชื่อโครงการ)</summary>
+    <summary>ตัวเลือกเพิ่มเติม (ฉบับตาราง · วิธีทศนิยม)</summary>
     <div class="grid" style="margin-top:8px">
       <label class="f">ฉบับตาราง Factor F<select id="p_ver"></select></label>
       <label class="f">วิธีทศนิยมเมื่อเทียบอัตราส่วน<select id="p_round"><option value="step">ตัด 4 ตำแหน่งทุกขั้น (N, R)</option><option value="once">คิดจบแล้วตัด 4 ตำแหน่งครั้งเดียว</option><option value="round">คิดจบแล้วปัด 4 ตำแหน่ง (ปัดตามหลักคณิตศาสตร์)</option></select></label>
-      <label class="f">ดอกเบี้ยเงินกู้ที่ระบุใน ปร.5 (%)<input id="p_int" type="text" inputmode="decimal"></label>
-      <label class="f">ชื่อโครงการ<input id="p_name" type="text"></label>
-      <label class="f">หน่วยรับตรวจ<input id="p_agency" type="text"></label>
     </div>
     <label class="row"><input id="p_total" type="checkbox"> ใช้ค่างานต้นทุนรวมทั้งโครงการเปิดตาราง Factor F ทุกประเภทงาน (กรณีคณะกรรมการแยกกลุ่มงานตามแนวทางฯ ข้อ 8)</label>
   </details>
 </section>
 
 <details class="panel more">
-  <summary>ปร.5 มีหลายประเภทงาน (เช่น อาคาร + ถนน)</summary>
+  <summary>เอกสารราคากลางมีหลายประเภทงาน (เช่น อาคาร + ถนน)</summary>
   <div class="phead">
     <div class="row"><button id="btnAdd" type="button">+ เพิ่มรายการ</button><button id="btnCopy" type="button">คัดลอกตารางไปวาง Excel</button><button id="btnCsv" type="button">บันทึก CSV</button></div></div>
-  <p class="hint">แถวแรกคือรายการที่กรอกในขั้น 1 · ถ้า ปร.5 มีหลายประเภทงาน (เช่น อาคาร + ถนน) กด + เพิ่มรายการ · คลิกแถวเพื่อดูการคำนวณ · ครุภัณฑ์ให้เลือก "ไม่ใช้ Factor F"</p>
+  <p class="hint">แถวแรกคือรายการที่กรอกในขั้น 1 · ถ้าเอกสารราคากลางมีหลายประเภทงาน (เช่น อาคาร + ถนน) กด + เพิ่มรายการ · คลิกแถวเพื่อดูการคำนวณ · ครุภัณฑ์ให้เลือก "ไม่ใช้ Factor F"</p>
   <div class="tscroll"><table id="tbl"></table></div>
   <div class="msg" id="copyMsg" aria-live="polite"></div>
 </details>
@@ -423,14 +424,13 @@ let LAST = [];
 function fillProject(){
   $("q_work").innerHTML = WORKS.map(w => `<option>${esc(w)}</option>`).join("");
   const sel = $("p_ver"); sel.innerHTML = `<option value="auto">เลือกอัตโนมัติตามวันที่ราคากลาง</option>` + byNew().map(v => `<option value="${esc(v.id)}">${esc(v.short)} · ดอกเบี้ย ${v.interest}%</option>`).join("");
-  $("p_name").value = S.p.name; $("p_agency").value = S.p.agency; $("p_date").value = S.p.date; $("p_ver").value = S.p.ver;
-  $("p_adv").value = S.p.adv; $("p_ret").value = S.p.ret; $("p_int").value = S.p.int; $("p_vat").value = S.p.vat; $("p_rain").value = S.p.rain; $("p_round").value = S.p.round; $("p_total").checked = !!S.p.total;
+  $("p_date").value = S.p.date; $("p_ver").value = S.p.ver;
+  $("p_adv").value = S.p.adv; $("p_ret").value = S.p.ret; $("p_vat").value = S.p.vat; $("p_rain").value = S.p.rain; $("p_round").value = S.p.round; $("p_total").checked = !!S.p.total;
 }
 function renderVer(){
   const r = pickVersion(), box = $("verBox"), msgs = [[r.cls, r.text]];
-  const i = num(S.p.int);
+  $("q_int").textContent = r.ver ? `${r.ver.interest}% ต่อปี · ตาม ${r.ver.short}` : "– (ยังไม่มีตารางในระบบ)";
   if (r.ver && r.ver.note) msgs.push(["warn", r.ver.note]);
-  if (r.ver && Number.isFinite(i) && i !== r.ver.interest) msgs.push(["bad", `ปร.5 ระบุดอกเบี้ย ${i}% แต่ตารางที่ต้องใช้กำหนด ${r.ver.interest}% · อาจเปิดตารางผิดฉบับ`]);
   const rainUsed = S.items.some(it => it.work==="อาคาร" || it.work==="สะพานและท่อเหลี่ยม");
   if (+S.p.rain > 0 && rainUsed) msgs.push(["warn", "ตารางงานอาคารและงานสะพานไม่มีช่องฝนชุก รายการประเภทนั้นใช้ช่องปกติ"]);
   const worst = msgs.some(m => m[0]==="bad") ? "bad" : msgs.some(m => m[0]==="warn") ? "warn" : "";
@@ -451,7 +451,7 @@ function renderTable(){
     <td><button class="ghost" data-k="rdel" type="button" aria-label="ลบรายการ">✕</button></td></tr>`; }).join("");
   const sumCost = LAST.reduce((s,e) => s + (e.it.work!==NOF && e.cost>0 ? e.cost : 0), 0);
   const sumImp = LAST.reduce((s,e) => s + (e.imp && e.status[0]!=="c-up" ? e.imp : 0), 0);
-  $("tbl").innerHTML = `<thead><tr><th>รายการใน ปร.5</th><th>ประเภทงาน</th><th class="n">ค่างานต้นทุน (บาท)</th><th class="n">F หน่วยงาน</th><th class="n">F ที่ถูกต้อง</th><th class="n">ผลต่าง</th><th class="n">ผลกระทบ (บาท)</th><th>ผลตรวจ</th><th></th></tr></thead>
+  $("tbl").innerHTML = `<thead><tr><th>รายการในเอกสารราคากลาง</th><th>ประเภทงาน</th><th class="n">ค่างานต้นทุน (บาท)</th><th class="n">F หน่วยงาน</th><th class="n">F ที่ถูกต้อง</th><th class="n">ผลต่าง</th><th class="n">ผลกระทบ (บาท)</th><th>ผลตรวจ</th><th></th></tr></thead>
   <tbody>${body}</tbody><tfoot><tr><td colspan="2">รวมค่างานที่ใช้ Factor F</td><td class="n">${money(sumCost)}</td><td colspan="3"></td><td class="n">${sumImp?(sumImp>0?"+":"")+money(sumImp):"–"}</td><td colspan="2"></td></tr></tfoot>`;
   return {sumImp};
 }
@@ -494,7 +494,7 @@ function renderFF(e){
   $("ffTbl").innerHTML = `<thead><tr><th class="n">ค่างาน (ล้านบาท)</th>${hdr.map(h => `<th class="n">${h}</th>`).join("")}</tr></thead><tbody>` +
     t.rows.map((r,i) => `<tr${e.L.hit.includes(i)?' class="hit"':""}><td class="n">${esc(r[0])} ${r[1]}</td>${r.slice(2).map(x => `<td class="n">${f4(x)}</td>`).join("")}</tr>`).join("") + "</tbody>";
 }
-const CHECKS = ["ฉบับตาราง Factor F ตรงกับวันที่กำหนดราคากลาง","% เงินล่วงหน้าใน ปร.5 ตรงกับประกาศและเอกสารประกวดราคา","% เงินประกันผลงานตรงกับเงื่อนไขสัญญา","ค่างานต้นทุนตรงกับผลรวม ปร.4 และยังไม่รวม Factor F","จัดประเภทงานถูก (อาคาร/ทาง/สะพาน/ชลประทาน)","เขตฝนชุกตรงกับจังหวัดที่ตั้งโครงการ","แหล่งเงินและการเลือกช่อง VAT ถูกต้อง","รายการครุภัณฑ์/ค่าออกแบบไม่ได้คูณ Factor F","มีรายละเอียดการหาค่า Factor F แนบรายงานคณะกรรมการ","ใช้วิธีทศนิยมเดียวทั้งโครงการ"];
+const CHECKS = ["ฉบับตาราง Factor F ตรงกับวันที่กำหนดราคากลาง","% เงินล่วงหน้าในเอกสารราคากลางตรงกับประกาศและเอกสารประกวดราคา","% เงินประกันผลงานตรงกับเงื่อนไขสัญญา","ค่างานต้นทุนตรงกับผลรวม ปร.4 และยังไม่รวม Factor F","จัดประเภทงานถูก (อาคาร/ทาง/สะพาน/ชลประทาน)","เขตฝนชุกตรงกับจังหวัดที่ตั้งโครงการ","แหล่งเงินและการเลือกช่อง VAT ถูกต้อง","รายการครุภัณฑ์/ค่าออกแบบไม่ได้คูณ Factor F","มีรายละเอียดการหาค่า Factor F แนบรายงานคณะกรรมการ","ใช้วิธีทศนิยมเดียวทั้งโครงการ"];
 function renderChecks(){ $("checks").innerHTML = CHECKS.map((c,i) => `<label><input type="checkbox" data-c="${i}"${S.checks[i]?" checked":""}> ${esc(c)}</label>`).join(""); }
 function render(full){
   if (full) { fillProject(); renderChecks(); }
@@ -529,7 +529,7 @@ function renderQuick(){
   it[k] = e.target.value; if (!it.label) it.label = "รายการที่ 1"; S.sel = it.id; S.example = false; render(false);
 }));
 /* ---------- เหตุการณ์ ---------- */
-const PF = {p_name:"name",p_agency:"agency",p_date:"date",p_ver:"ver",p_adv:"adv",p_ret:"ret",p_int:"int",p_vat:"vat",p_rain:"rain",p_round:"round"};
+const PF = {p_date:"date",p_ver:"ver",p_adv:"adv",p_ret:"ret",p_vat:"vat",p_rain:"rain",p_round:"round"};
 Object.keys(PF).forEach(id => ["change","input"].forEach(ev => $(id).addEventListener(ev, e => { if (S.p[PF[id]] === e.target.value) return; S.p[PF[id]] = e.target.value; S.example = false; render(false); })));
 $("p_total").addEventListener("change", e => { S.p.total = e.target.checked; render(false); });
 $("btnSample").onclick = () => { S = sample(); render(true); };
@@ -551,7 +551,7 @@ function exportRows(){
     .concat(LAST.map(e => [e.it.label, e.it.work, Number.isFinite(e.cost)?e.cost.toFixed(2):"", Number.isFinite(e.fAg)?f4(e.fAg):"", e.Fx!=null?f4(e.Fx):"", e.diff!=null?f4(e.diff):"", e.imp!=null?e.imp.toFixed(2):"", e.status[1], ver?ver.id:"", e.L?e.L.t.p:"", e.L?e.L.col:""]));
 }
 $("btnCopy").onclick = () => {
-  const txt = [[`โครงการ: ${S.p.name}`],[`หน่วยรับตรวจ: ${S.p.agency} · วันที่ราคากลาง ${dTH(S.p.date)} · ล่วงหน้า ${S.p.adv}% · ประกัน ${S.p.ret}%`]].concat(exportRows()).map(a => a.join("\t")).join("\n");
+  const txt = [[`วันที่ราคากลาง ${dTH(S.p.date)} · ล่วงหน้า ${S.p.adv}% · ประกัน ${S.p.ret}%`]].concat(exportRows()).map(a => a.join("\t")).join("\n");
   const done = m => $("copyMsg").textContent = m;
   const fallback = () => { const ta = document.createElement("textarea"); ta.value = txt; ta.style.minHeight = "120px"; $("copyMsg").replaceChildren(ta); ta.select(); };
   try { navigator.clipboard.writeText(txt).then(() => done("คัดลอกแล้ว วางใน Excel ได้เลย"), fallback); } catch(err) { fallback(); }
@@ -575,7 +575,7 @@ render(true);
 <script>
 if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 (function(){
-  if(!window.claude){var h=document.getElementById("scanHint");if(h)h.textContent="แตะรูปหน้าเพื่อเลือกหน้า ปร.5 และดูภาพขยาย แล้วกดอ่านตัวเลข · ไฟล์ PDF ที่ส่งออกจาก Excel อ่านได้ครบทั้งชื่อรายการ วันที่ และเงื่อนไข · ไฟล์สแกนอ่านได้เฉพาะตัวเลข (ค่างานและ Factor F) ต้องเลือกประเภทงานและกรอกวันที่เอง · ตรวจทานกับต้นฉบับทุกครั้ง";}
+  if(!window.claude){var h=document.getElementById("scanHint");if(h)h.textContent="แตะรูปหน้าเพื่อเลือกหน้าเอกสารราคากลาง และดูภาพขยาย แล้วกดอ่านตัวเลข · ไฟล์ PDF ที่ส่งออกจาก Excel อ่านได้ครบทั้งชื่อรายการ วันที่ และเงื่อนไข · ไฟล์สแกนอ่านได้เฉพาะตัวเลข (ค่างานและ Factor F) ต้องเลือกประเภทงานและกรอกวันที่เอง · ตรวจทานกับต้นฉบับทุกครั้ง";}
   const bar=document.getElementById("installBar"); let deferred=null;
   const ua=navigator.userAgent;
   const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;

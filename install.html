@@ -54,36 +54,36 @@ footer a{color:var(--primary)}
   <div>
     <small>PF CHECK APP</small>
     <h1>ติดตั้งโปรแกรมตรวจสอบ Factor F บนโน้ตบุ๊ก</h1>
-    <p>ใช้ได้กับ Windows และ Mac ผ่าน Microsoft Edge หรือ Google Chrome · ติดตั้งครั้งเดียว เปิดจากไอคอนได้ตลอด</p>
+    <p>ใช้ได้กับ Windows และ Mac ผ่าน Microsoft Edge หรือ Google Chrome · ติดตั้งเพียงครั้งเดียว แล้วเปิดใช้งานจากไอคอนได้ทุกครั้ง</p>
   </div>
 </header>
 
 <section class="card" aria-labelledby="s1">
-  <h2 id="s1"><span class="num">1</span>กดปุ่มเดียว ติดตั้งเป็นแอป <span class="hint" style="font-weight:400">(วิธีที่ง่ายที่สุด)</span></h2>
+  <h2 id="s1"><span class="num">1</span>ติดตั้งเป็นแอปด้วยปุ่มติดตั้ง <span class="hint" style="font-weight:400">(วิธีที่แนะนำ)</span></h2>
   <div class="row">
     <button class="btn pri" id="btnInstall" type="button" disabled>⬇ ติดตั้งแอป</button>
-    <a class="btn" href="./">เปิดโปรแกรมเลย</a>
+    <a class="btn" href="./">เปิดโปรแกรม</a>
   </div>
-  <div class="status" id="st">กำลังตรวจว่าเบราว์เซอร์นี้ติดตั้งด้วยปุ่มได้หรือไม่…</div>
+  <div class="status" id="st">กำลังตรวจสอบว่าเบราว์เซอร์นี้รองรับการติดตั้งด้วยปุ่มหรือไม่…</div>
 </section>
 
 <section class="card" aria-labelledby="s2">
   <h2 id="s2"><span class="num">2</span>ติดตั้งจากเมนูของเบราว์เซอร์</h2>
-  <p class="hint">ใช้เมื่อปุ่มในข้อ 1 กดไม่ได้ · เบราว์เซอร์ที่ท่านใช้อยู่จะมีป้าย "เครื่องนี้"</p>
+  <p class="hint">ใช้ในกรณีที่ปุ่มในวิธีที่ 1 ไม่พร้อมใช้งาน · เบราว์เซอร์ที่ท่านใช้อยู่จะมีป้าย "เครื่องนี้"</p>
   <details id="g-edge">
     <summary>Microsoft Edge</summary>
     <ol>
       <li>กดปุ่ม <span class="k">⋯</span> มุมขวาบนของหน้าต่าง</li>
-      <li>เลือก <span class="k">แอป</span> ถ้าไม่เห็น ให้เลือก <span class="k">เครื่องมือเพิ่มเติม</span> ก่อน แล้วจึงเลือก <span class="k">แอป</span></li>
+      <li>เลือก <span class="k">แอป</span> หากไม่พบ ให้เลือก <span class="k">เครื่องมือเพิ่มเติม</span> ก่อน แล้วจึงเลือก <span class="k">แอป</span></li>
       <li>เลือก <span class="k">ติดตั้งไซต์นี้เป็นแอป</span> แล้วกด <span class="k">ติดตั้ง</span></li>
-      <li>Edge ถามว่าจะปักหมุดไว้ที่แถบงาน เมนูเริ่ม หรือเดสก์ท็อป ติ๊กที่ต้องการแล้วกด <span class="k">อนุญาต</span></li>
+      <li>Edge จะสอบถามตำแหน่งปักหมุด (แถบงาน เมนูเริ่ม หรือเดสก์ท็อป) ให้ทำเครื่องหมายตำแหน่งที่ต้องการ แล้วกด <span class="k">อนุญาต</span></li>
     </ol>
-    <p class="hint">หรือดูไอคอนรูปสี่เหลี่ยมมีเครื่องหมาย + ท้ายช่องที่อยู่เว็บ เอาเมาส์ไปวาง ถ้าขึ้นว่า "มีแอปพร้อมใช้งาน" ให้กดได้เลย</p>
+    <p class="hint">อีกวิธีหนึ่ง ให้สังเกตไอคอนรูปสี่เหลี่ยมมีเครื่องหมาย + ท้ายช่องที่อยู่เว็บ เมื่อวางเมาส์แล้วปรากฏข้อความ "มีแอปพร้อมใช้งาน" ให้กดที่ไอคอนนั้น</p>
   </details>
   <details id="g-chrome">
     <summary>Google Chrome</summary>
     <ol>
-      <li>ดูไอคอน <span class="k">ติดตั้ง</span> (รูปจอมีลูกศรลง) ท้ายช่องที่อยู่เว็บ แล้วกด หรือ</li>
+      <li>กดไอคอน <span class="k">ติดตั้ง</span> (รูปจอภาพมีลูกศรลง) ท้ายช่องที่อยู่เว็บ หรือ</li>
       <li>กดปุ่ม <span class="k">⋮</span> มุมขวาบน ▸ <span class="k">แคสต์ บันทึก และแชร์</span> ▸ <span class="k">ติดตั้งหน้าเว็บเป็นแอป</span></li>
       <li>กด <span class="k">ติดตั้ง</span></li>
     </ol>
@@ -96,23 +96,23 @@ footer a{color:var(--primary)}
   </details>
   <details id="g-firefox">
     <summary>Firefox</summary>
-    <p>Firefox บนคอมพิวเตอร์ติดตั้งแอปไม่ได้ ให้คัดลอกลิงก์ด้านล่างไปเปิดใน Edge หรือ Chrome หรือใช้วิธีที่ 3</p>
+    <p>Firefox บนคอมพิวเตอร์ไม่รองรับการติดตั้งแอป โปรดคัดลอกลิงก์ด้านล่างไปเปิดใน Edge หรือ Chrome หรือใช้วิธีที่ 3</p>
   </details>
 </section>
 
 <section class="card" aria-labelledby="s3">
-  <h2 id="s3"><span class="num">3</span>ไอคอนลัดบนเดสก์ท็อป <span class="hint" style="font-weight:400">(ใช้ได้ทุกเครื่อง แม้เครื่องหน่วยงานปิดการติดตั้งแอป)</span></h2>
-  <p>ดาวน์โหลดไฟล์ไอคอนลัด แล้ววางไว้บนเดสก์ท็อป ดับเบิลคลิกเมื่อต้องการเปิดโปรแกรม</p>
+  <h2 id="s3"><span class="num">3</span>ไอคอนลัดบนเดสก์ท็อป <span class="hint" style="font-weight:400">(ใช้ได้กับทุกเครื่อง รวมถึงเครื่องที่หน่วยงานปิดการติดตั้งแอป)</span></h2>
+  <p>ดาวน์โหลดไฟล์ไอคอนลัดและวางไว้บนเดสก์ท็อป จากนั้นดับเบิลคลิกเมื่อต้องการเปิดโปรแกรม</p>
   <div class="row">
     <a class="btn" id="dlWin" href="dl/PF-Factor-F.url" download="PF-Factor-F.url">⬇ ไอคอนลัดสำหรับ Windows</a>
     <a class="btn" id="dlMac" href="dl/PF-Factor-F.webloc" download="PF-Factor-F.webloc">⬇ ไอคอนลัดสำหรับ Mac</a>
   </div>
   <ol class="hint">
-    <li>กดปุ่มดาวน์โหลดตามเครื่องของท่าน ถ้าเบราว์เซอร์เตือน ให้กด <span class="k">เก็บไว้</span></li>
+    <li>กดปุ่มดาวน์โหลดตามระบบปฏิบัติการของเครื่อง หากเบราว์เซอร์แจ้งเตือน ให้กด <span class="k">เก็บไว้</span></li>
     <li>เปิดโฟลเดอร์ ดาวน์โหลด (Downloads) แล้วลากไฟล์ "PF-Factor-F" ไปวางบนเดสก์ท็อป</li>
     <li>ดับเบิลคลิกไอคอนเพื่อเปิดโปรแกรม</li>
   </ol>
-  <p class="hint">วิธีที่ไม่ต้องดาวน์โหลด: เปิดโปรแกรม แล้วลากรูปกุญแจหน้าลิงก์ในช่องที่อยู่เว็บไปวางบนเดสก์ท็อป</p>
+  <p class="hint">วิธีที่ไม่ต้องดาวน์โหลด: เปิดโปรแกรม แล้วลากสัญลักษณ์รูปกุญแจหน้าลิงก์ในช่องที่อยู่เว็บไปวางบนเดสก์ท็อป</p>
 </section>
 
 <section class="card" aria-labelledby="s4">
@@ -138,18 +138,18 @@ footer a{color:var(--primary)}
   if (br) { const d = $("g-" + br); d.open = true; d.querySelector("summary").insertAdjacentHTML("beforeend", '<span class="here">เครื่องนี้</span>'); }
   (mac ? $("dlMac") : $("dlWin")).classList.add("pri");
   const say = (t, ok) => { st.textContent = t; st.className = "status" + (ok ? " ok" : ""); };
-  if (matchMedia("(display-mode: standalone)").matches) { say("ท่านกำลังเปิดจากแอปที่ติดตั้งแล้ว ไม่ต้องติดตั้งซ้ำ", true); return; }
+  if (matchMedia("(display-mode: standalone)").matches) { say("ท่านกำลังใช้งานผ่านแอปที่ติดตั้งแล้ว ไม่จำเป็นต้องติดตั้งซ้ำ", true); return; }
   let deferred = null;
-  addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; btn.disabled = false; say("พร้อมติดตั้ง กดปุ่ม \"ติดตั้งแอป\" ด้านบน แล้วกด \"ติดตั้ง\" ในหน้าต่างที่ขึ้นมา", false); st.classList.add("ok"); });
+  addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; btn.disabled = false; say("พร้อมติดตั้ง โปรดกดปุ่ม \"ติดตั้งแอป\" ด้านบน แล้วกด \"ติดตั้ง\" ในหน้าต่างที่ปรากฏ", false); st.classList.add("ok"); });
   btn.onclick = async () => { if (!deferred) return; deferred.prompt(); const r = await deferred.userChoice; deferred = null; btn.disabled = true;
-    say(r.outcome === "accepted" ? "ติดตั้งแล้ว ดูไอคอน \"ตรวจสอบ Factor F\" ที่เมนูเริ่มหรือเดสก์ท็อป" : "ยกเลิกการติดตั้ง โหลดหน้านี้ใหม่เพื่อลองอีกครั้ง", r.outcome === "accepted"); };
-  addEventListener("appinstalled", () => say("ติดตั้งแล้ว ดูไอคอน \"ตรวจสอบ Factor F\" ที่เมนูเริ่มหรือเดสก์ท็อป", true));
+    say(r.outcome === "accepted" ? "ติดตั้งเรียบร้อยแล้ว ไอคอน \"ตรวจสอบ Factor F\" อยู่ที่เมนูเริ่มหรือเดสก์ท็อป" : "ยกเลิกการติดตั้งแล้ว หากต้องการติดตั้ง โปรดโหลดหน้านี้ใหม่", r.outcome === "accepted"); };
+  addEventListener("appinstalled", () => say("ติดตั้งเรียบร้อยแล้ว ไอคอน \"ตรวจสอบ Factor F\" อยู่ที่เมนูเริ่มหรือเดสก์ท็อป", true));
   setTimeout(() => { if (deferred || st.classList.contains("ok")) return;
-    say(br === "firefox" ? "Firefox ติดตั้งแอปไม่ได้ ใช้วิธีที่ 3 หรือเปิดลิงก์นี้ใน Edge หรือ Chrome"
-      : br === "safari" ? "Safari ไม่มีปุ่มติดตั้ง ใช้วิธีที่ 2 (เมนู ไฟล์ ▸ เพิ่มไปยัง Dock) หรือวิธีที่ 3"
-      : "ปุ่มยังกดไม่ได้ อาจเพราะติดตั้งแอปนี้ไว้แล้ว หรือเครื่องหน่วยงานปิดการติดตั้งไว้ · ลองวิธีที่ 2 ถ้าไม่มีเมนูติดตั้ง ใช้วิธีที่ 3", false); }, 2500);
-  $("btnCopy").onclick = () => { const done = () => $("btnCopy").textContent = "คัดลอกแล้ว ✓";
-    try { navigator.clipboard.writeText(app).then(done, () => prompt("คัดลอกลิงก์นี้", app)); } catch (e) { prompt("คัดลอกลิงก์นี้", app); } };
+    say(br === "firefox" ? "Firefox ไม่รองรับการติดตั้งแอป โปรดใช้วิธีที่ 3 หรือเปิดลิงก์นี้ใน Edge หรือ Chrome"
+      : br === "safari" ? "Safari ไม่มีปุ่มติดตั้ง โปรดใช้วิธีที่ 2 (เมนู ไฟล์ ▸ เพิ่มไปยัง Dock) หรือวิธีที่ 3"
+      : "ปุ่มติดตั้งไม่พร้อมใช้งาน ซึ่งอาจเกิดจากเครื่องนี้ติดตั้งแอปไว้แล้ว หรือหน่วยงานปิดการติดตั้งไว้ · โปรดใช้วิธีที่ 2 หากไม่มีเมนูติดตั้ง โปรดใช้วิธีที่ 3", false); }, 2500);
+  $("btnCopy").onclick = () => { const done = () => $("btnCopy").textContent = "คัดลอกเรียบร้อยแล้ว ✓";
+    try { navigator.clipboard.writeText(app).then(done, () => prompt("โปรดคัดลอกลิงก์นี้", app)); } catch (e) { prompt("โปรดคัดลอกลิงก์นี้", app); } };
 })();
 </script>
 </body>

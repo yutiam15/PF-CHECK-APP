@@ -66,7 +66,7 @@ header.top::before{content:"";position:absolute;left:18px;right:18px;top:10px;he
 .brand .plogo{grid-area:logo;width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
 .brand > div{grid-area:txt;min-width:0}
 .brand .emblem{grid-area:emb;height:96px;width:auto;background:#fff;border-radius:14px;padding:6px 8px;box-shadow:0 3px 8px rgba(0,0,0,.3)}
-@media (max-width:640px){.brand{grid-template-columns:auto 1fr;grid-template-areas:"logo emb" "txt txt";row-gap:10px}.brand .plogo{width:76px;height:76px}.brand .emblem{height:76px;justify-self:end;padding:5px 6px;border-radius:12px}header.top h1{font-size:1.45rem}}
+@media (max-width:640px){.brand{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"logo txt";gap:14px}.brand:has(.emblem){grid-template-columns:auto 1fr;grid-template-areas:"logo emb" "txt txt";row-gap:10px}.brand .plogo{width:76px;height:76px}.brand .emblem{height:76px;justify-self:end;padding:5px 6px;border-radius:12px}header.top h1{font-size:1.45rem}}
 .logo{width:52px;height:52px;flex:none;border-radius:12px;background:var(--hero-deep);border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold)}
 .logo svg{width:30px;height:30px}
 .app-code{font-family:var(--f-num);font-size:.72rem;font-weight:700;letter-spacing:.18em;color:var(--gold)}
@@ -230,10 +230,9 @@ details[open]{padding-bottom:12px}
     <img class="plogo" src="icons/pf-logo.webp" alt="PF Factor F" width="96" height="96">
     <div>
       <div class="app-code">PF CHECK APP</div>
-      <h1>โปรแกรมตรวจสอบ Factor F</h1>
+      <h1><span style="white-space:nowrap">โปรแกรมตรวจสอบ</span> Factor F</h1>
       <div class="tagline">DIGITAL AUDIT &amp; GOOD GOVERNANCE</div>
     </div>
-    <img class="emblem" src="icons/sao-151.jpg" alt="151 ปี สำนักงานการตรวจเงินแผ่นดิน" onerror="this.remove()">
   </div>
   <p class="lead"><b>ตรวจ Factor F ในเอกสารราคากลาง เทียบตารางกรมบัญชีกลาง (ว 364/2559 – ว 481/2569)</b><br>โปรดระบุวันที่กำหนดราคากลาง ประเภทงาน เงื่อนไขสัญญา ค่างานต้นทุน และ Factor F ที่หน่วยรับตรวจใช้ ระบบจะแสดงผลการตรวจสอบทันที</p>
   <div class="actions">
@@ -333,7 +332,7 @@ details[open]{padding-bottom:12px}
   <div class="foot-contact">สำนักตรวจเงินแผ่นดินจังหวัดสิงห์บุรี<br>9/120-121 หมู่ที่ 7 ตำบลบางมัญ อำเภอเมืองสิงห์บุรี จังหวัดสิงห์บุรี 16000<br>โทร. 0 3650 7420-1 · ไปรษณีย์อิเล็กทรอนิกส์ sbr@oag.go.th</div>
   <p class="foot-beta" role="note"><b>โปรแกรมอยู่ระหว่างการพัฒนา</b> หากพบข้อบกพร่องหรือความผิดพลาด โปรดแจ้งผู้พัฒนาโปรแกรมทางไปรษณีย์อิเล็กทรอนิกส์ <a href="mailto:sbr@oag.go.th?subject=%E0%B9%81%E0%B8%88%E0%B9%89%E0%B8%87%E0%B8%82%E0%B9%89%E0%B8%AD%E0%B8%9A%E0%B8%81%E0%B8%9E%E0%B8%A3%E0%B9%88%E0%B8%AD%E0%B8%87%20PF%20CHECK%20APP">sbr@oag.go.th</a> หรือ<span style="white-space:nowrap">โทร. 0 3650 7420-1</span> พร้อมรายละเอียดหรือภาพหน้าจอประกอบ (หากมี)</p>
   <nav aria-label="ลิงก์ส่วนท้าย"><a href="manual.html">คู่มือการใช้งาน</a><a href="install.html">วิธีติดตั้งบนโน้ตบุ๊ก</a><a href="https://yutiam15.github.io/PK-check-app/">โปรแกรมตรวจสอบค่า K</a></nav>
-  <div class="ver">เวอร์ชัน 2569.12.02 · fcheck-v17 · ตาราง ว 364/2559 · ว 281/2563 · ว 1288/2565 · ว 455/2566 · ว 481/2569</div>
+  <div class="ver">เวอร์ชัน 2569.12.02 · fcheck-v18 · ตาราง ว 364/2559 · ว 281/2563 · ว 1288/2565 · ว 455/2566 · ว 481/2569</div>
 </footer>
 </div>
 

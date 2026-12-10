@@ -372,7 +372,7 @@ html.authed #gate{display:none}
   <div class="foot-contact">สำนักตรวจเงินแผ่นดินจังหวัดสิงห์บุรี<br>9/120-121 หมู่ที่ 7 ตำบลบางมัญ อำเภอเมืองสิงห์บุรี จังหวัดสิงห์บุรี 16000<br>โทร. 0 3650 7420-1 · ไปรษณีย์อิเล็กทรอนิกส์ sbr@oag.go.th</div>
   <p class="foot-beta" role="note"><b>โปรแกรมอยู่ระหว่างการพัฒนา</b> หากพบข้อบกพร่องหรือความผิดพลาด โปรดแจ้งผู้พัฒนาโปรแกรมทางไปรษณีย์อิเล็กทรอนิกส์ <a href="mailto:sbr@oag.go.th?subject=%E0%B9%81%E0%B8%88%E0%B9%89%E0%B8%87%E0%B8%82%E0%B9%89%E0%B8%AD%E0%B8%9A%E0%B8%81%E0%B8%9E%E0%B8%A3%E0%B9%88%E0%B8%AD%E0%B8%87%20PF%20CHECK%20APP">sbr@oag.go.th</a> หรือ<span style="white-space:nowrap">โทร. 0 3650 7420-1</span> พร้อมรายละเอียดหรือภาพหน้าจอประกอบ (หากมี)</p>
   <nav aria-label="ลิงก์ส่วนท้าย"><a href="manual.html">คู่มือการใช้งาน</a><a href="install.html">วิธีติดตั้งบนโน้ตบุ๊ก</a><a href="https://yutiam15.github.io/PK-check-app/">โปรแกรมตรวจสอบค่า K</a></nav>
-  <div class="ver">เวอร์ชัน 2569.12.10 · fcheck-v20 · ตาราง ว 364/2559 · ว 281/2563 · ว 1288/2565 · ว 499/2566 · ว 481/2569</div>
+  <div class="ver">เวอร์ชัน 2569.12.11 · fcheck-v21 · ตาราง ว 364/2559 · ว 281/2563 · ว 1288/2565 · ว 499/2566 · ว 481/2569</div>
 </footer>
 </div>
 
@@ -536,7 +536,7 @@ function renderSummary(tot){
   let cls = "", v = "รอข้อมูล", s = "โปรดระบุค่างานต้นทุนและ Factor F ที่หน่วยรับตรวจใช้";
   if (oldv) { cls="warn"; v="ต้องใช้ตารางฉบับเดิม"; s="วันที่กำหนดราคากลางอยู่ก่อนวันที่ของตารางทุกฉบับในระบบ"; }
   else if (chk.length) {
-    if (bad) { cls="down"; v=`ไม่ถูกต้อง ${bad} รายการ`; s=`ผลกระทบต่อราคากลาง ${tot.sumImp>0?"สูงเกิน":"ต่ำกว่า"} ${money(Math.abs(tot.sumImp))} บาท (ก่อนปัดเศษราคากลาง)`; }
+    if (bad) { cls="down"; v=`ไม่ถูกต้อง ${bad} รายการ`; s=`ผลกระทบต่อราคากลาง ${tot.sumImp>0?"สูงเกิน":"ต่ำกว่า"} ${money(Math.abs(tot.sumImp))} บาท`; }
     else if (warn) { cls="warn"; v="ต่างกันที่วิธีปัดเศษ"; s="ค่าต่างกันเฉพาะทศนิยมตำแหน่งที่ 4 โปรดตรวจสอบว่าหน่วยรับตรวจใช้วิธีเดียวกันทั้งโครงการ"; }
     else { cls="up"; v="ถูกต้องทุกรายการ"; s="Factor F ตรงกับตาราง"; }
   }
@@ -590,7 +590,7 @@ function renderQuick(){
   const d = e.diff, imp = e.imp;
   let say = "โปรดระบุ Factor F ที่หน่วยรับตรวจใช้ เพื่อเปรียบเทียบ";
   if (d != null) say = Math.abs(d) < 5e-5 ? "Factor F ที่หน่วยรับตรวจใช้ตรงกับตาราง"
-    : `หน่วยรับตรวจใช้ Factor F ${d > 0 ? "สูงกว่า" : "ต่ำกว่า"}ที่ถูกต้อง ${f4(Math.abs(d))} ทำให้ราคากลาง${imp > 0 ? "สูงเกิน" : "ต่ำกว่า"}ที่ควรเป็น ${money(Math.abs(imp))} บาท (ก่อนปัดเศษราคากลาง)`;
+    : `หน่วยรับตรวจใช้ Factor F ${d > 0 ? "สูงกว่า" : "ต่ำกว่า"}ที่ถูกต้อง ${f4(Math.abs(d))} ทำให้ราคากลาง${imp > 0 ? "สูงเกิน" : "ต่ำกว่า"}ที่ควรเป็น ${money(Math.abs(imp))} บาท`;
   box.className = "qres " + cls;
   box.innerHTML = `<div class="big"><span class="chip ${e.status[0]}">${esc(e.status[1])}</span><span style="font-size:.95rem;font-weight:600">${esc(say)}</span></div>
    <div class="kv"><div><span>Factor F ที่ถูกต้อง</span><b>${f4(e.Fx)}</b></div><div><span>Factor F ที่หน่วยรับตรวจใช้</span><b>${Number.isFinite(e.fAg) ? f4(e.fAg) : "–"}</b></div>

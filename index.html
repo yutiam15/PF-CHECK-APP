@@ -218,10 +218,50 @@ details[open]{padding-bottom:12px}
 }
 @media (max-width:420px){.support-row{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* ประตูรหัสผ่าน */
+html:not(.authed) .wrap{display:none}
+html.authed #gate{display:none}
+#gate{min-height:100dvh;display:grid;place-items:center;padding:16px;background:var(--ivory)}
+#gate form{background:var(--card);border:1px solid var(--gold);border-radius:18px;padding:24px 20px;width:min(380px,100%);display:flex;flex-direction:column;gap:12px;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,.18)}
+#gate img{width:88px;height:88px;margin:0 auto}
+#gate h1{margin:0;font-size:1.25rem;color:var(--primary)}
+#gate p{margin:0;font-size:.92rem;color:var(--text-2)}
+#gate input{padding:10px 12px;text-align:center;letter-spacing:.08em}
+#gate button{background:var(--primary);color:#fff}
+#gate .gerr{color:var(--danger);font-weight:600;min-height:1.4em}
 </style>
 </head>
 <body>
 
+<script>try{if(localStorage.getItem("pfcheck_auth")==="bf00b1ae2ac07cc71b299d90b32274e5360f4545381162c21f23df3ffe37cc91")document.documentElement.classList.add("authed")}catch(e){}</script>
+<div id="gate">
+  <form id="gateForm" autocomplete="off">
+    <img src="icons/pf-logo.webp" alt="PF Factor F" width="88" height="88">
+    <h1>โปรแกรมตรวจสอบ Factor F</h1>
+    <p>โปรดระบุรหัสผ่านเพื่อเข้าใช้งานโปรแกรม</p>
+    <input id="gatePw" type="password" placeholder="รหัสผ่าน" aria-label="รหัสผ่าน" autocapitalize="characters" spellcheck="false" required>
+    <div class="gerr" id="gateErr" role="alert"></div>
+    <button type="submit">เข้าใช้งาน</button>
+    <p style="font-size:.8rem">ระบบจะจดจำการเข้าใช้งานบนอุปกรณ์นี้ ไม่ต้องระบุรหัสผ่านซ้ำ</p>
+  </form>
+</div>
+<script>
+(function(){
+  const H="bf00b1ae2ac07cc71b299d90b32274e5360f4545381162c21f23df3ffe37cc91";
+  const f=document.getElementById("gateForm"); if(!f) return;
+  f.addEventListener("submit", async e => {
+    e.preventDefault();
+    const pw=document.getElementById("gatePw"), err=document.getElementById("gateErr");
+    try{
+      const d=await crypto.subtle.digest("SHA-256", new TextEncoder().encode(pw.value.trim().toUpperCase()));
+      const h=[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,"0")).join("");
+      if(h===H){ try{localStorage.setItem("pfcheck_auth",H)}catch(_){} document.documentElement.classList.add("authed"); window.scrollTo(0,0); }
+      else { err.textContent="รหัสผ่านไม่ถูกต้อง โปรดตรวจสอบอีกครั้ง"; pw.select(); }
+    }catch(_){ err.textContent="เบราว์เซอร์นี้ไม่รองรับการตรวจรหัสผ่าน โปรดใช้ Chrome, Edge หรือ Safari รุ่นปัจจุบัน"; }
+  });
+  if(!document.documentElement.classList.contains("authed")) setTimeout(()=>{const i=document.getElementById("gatePw"); i&&i.focus();},50);
+})();
+</script>
 
 <div class="wrap">
 <div id="installBar" class="install" hidden></div>
@@ -332,7 +372,7 @@ details[open]{padding-bottom:12px}
   <div class="foot-contact">สำนักตรวจเงินแผ่นดินจังหวัดสิงห์บุรี<br>9/120-121 หมู่ที่ 7 ตำบลบางมัญ อำเภอเมืองสิงห์บุรี จังหวัดสิงห์บุรี 16000<br>โทร. 0 3650 7420-1 · ไปรษณีย์อิเล็กทรอนิกส์ sbr@oag.go.th</div>
   <p class="foot-beta" role="note"><b>โปรแกรมอยู่ระหว่างการพัฒนา</b> หากพบข้อบกพร่องหรือความผิดพลาด โปรดแจ้งผู้พัฒนาโปรแกรมทางไปรษณีย์อิเล็กทรอนิกส์ <a href="mailto:sbr@oag.go.th?subject=%E0%B9%81%E0%B8%88%E0%B9%89%E0%B8%87%E0%B8%82%E0%B9%89%E0%B8%AD%E0%B8%9A%E0%B8%81%E0%B8%9E%E0%B8%A3%E0%B9%88%E0%B8%AD%E0%B8%87%20PF%20CHECK%20APP">sbr@oag.go.th</a> หรือ<span style="white-space:nowrap">โทร. 0 3650 7420-1</span> พร้อมรายละเอียดหรือภาพหน้าจอประกอบ (หากมี)</p>
   <nav aria-label="ลิงก์ส่วนท้าย"><a href="manual.html">คู่มือการใช้งาน</a><a href="install.html">วิธีติดตั้งบนโน้ตบุ๊ก</a><a href="https://yutiam15.github.io/PK-check-app/">โปรแกรมตรวจสอบค่า K</a></nav>
-  <div class="ver">เวอร์ชัน 2569.12.08 · fcheck-v19 · ตาราง ว 364/2559 · ว 281/2563 · ว 1288/2565 · ว 499/2566 · ว 481/2569</div>
+  <div class="ver">เวอร์ชัน 2569.12.10 · fcheck-v20 · ตาราง ว 364/2559 · ว 281/2563 · ว 1288/2565 · ว 499/2566 · ว 481/2569</div>
 </footer>
 </div>
 

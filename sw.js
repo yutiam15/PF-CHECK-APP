@@ -1,5 +1,5 @@
 // เก็บไฟล์โปรแกรมไว้ในเครื่อง เพื่อเปิดใช้ได้โดยไม่ต้องต่อเน็ต
-const CACHE = "fcheck-v19";
+const CACHE = "fcheck-v20";
 const FILES = ["./", "./index.html", "./manual.html", "./install.html", "./manifest.webmanifest",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-192-maskable.png", "./icons/icon-512-maskable.png", "./icons/pf-logo.webp",
     "fonts/Sarabun-Regular.ttf", "fonts/Sarabun-Bold.ttf"];

@@ -246,6 +246,21 @@ html.authed #gate{display:none}
   </form>
 </div>
 <script>
+/* สถิติการใช้งานแบบไม่ระบุตัวตน (GoatCounter) · นับเฉพาะเว็บจริง */
+window.PFSTAT=(function(){
+  const on=location.hostname==="yutiam15.github.io", q=[];
+  if(on){
+    window.goatcounter={path:p=>location.pathname.replace(/index\.html$/,"")+(matchMedia("(display-mode: standalone)").matches?"?app":"")};
+    const sc=document.createElement("script"); sc.async=true; sc.src="https://gc.zgo.at/count.js";
+    sc.dataset.goatcounter="https://pfcheck.goatcounter.com/count";
+    sc.onload=()=>{ const t=setInterval(()=>{ if(window.goatcounter&&goatcounter.count){ clearInterval(t); q.splice(0).forEach(a=>goatcounter.count(a)); } },300); setTimeout(()=>clearInterval(t),10000); };
+    document.head.appendChild(sc);
+  }
+  return function(path,title){ if(!on) return; const a={path:path,title:title,event:true};
+    if(window.goatcounter&&goatcounter.count) goatcounter.count(a); else q.push(a); };
+})();
+</script>
+<script>
 (function(){
   const H="bf00b1ae2ac07cc71b299d90b32274e5360f4545381162c21f23df3ffe37cc91";
   const f=document.getElementById("gateForm"); if(!f) return;
@@ -255,7 +270,7 @@ html.authed #gate{display:none}
     try{
       const d=await crypto.subtle.digest("SHA-256", new TextEncoder().encode(pw.value.trim().toUpperCase()));
       const h=[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,"0")).join("");
-      if(h===H){ try{localStorage.setItem("pfcheck_auth",H)}catch(_){} document.documentElement.classList.add("authed"); window.scrollTo(0,0); }
+      if(h===H){ try{localStorage.setItem("pfcheck_auth",H)}catch(_){} PFSTAT("login-ok","ใส่รหัสผ่านสำเร็จ (อุปกรณ์ใหม่)"); document.documentElement.classList.add("authed"); window.scrollTo(0,0); }
       else { err.textContent="รหัสผ่านไม่ถูกต้อง โปรดตรวจสอบอีกครั้ง"; pw.select(); }
     }catch(_){ err.textContent="เบราว์เซอร์นี้ไม่รองรับการตรวจรหัสผ่าน โปรดใช้ Chrome, Edge หรือ Safari รุ่นปัจจุบัน"; }
   });
@@ -371,8 +386,9 @@ html.authed #gate{display:none}
   <div class="foot-dev"><b>พัฒนาโปรแกรมโดย นายประยุทธ เอี่ยมสร้อย</b><span>ผู้อำนวยการสำนักตรวจเงินแผ่นดินจังหวัดสิงห์บุรี</span></div>
   <div class="foot-contact">สำนักตรวจเงินแผ่นดินจังหวัดสิงห์บุรี<br>9/120-121 หมู่ที่ 7 ตำบลบางมัญ อำเภอเมืองสิงห์บุรี จังหวัดสิงห์บุรี 16000<br>โทร. 0 3650 7420-1 · ไปรษณีย์อิเล็กทรอนิกส์ sbr@oag.go.th</div>
   <p class="foot-beta" role="note"><b>โปรแกรมอยู่ระหว่างการพัฒนา</b> หากพบข้อบกพร่องหรือความผิดพลาด โปรดแจ้งผู้พัฒนาโปรแกรมทางไปรษณีย์อิเล็กทรอนิกส์ <a href="mailto:sbr@oag.go.th?subject=%E0%B9%81%E0%B8%88%E0%B9%89%E0%B8%87%E0%B8%82%E0%B9%89%E0%B8%AD%E0%B8%9A%E0%B8%81%E0%B8%9E%E0%B8%A3%E0%B9%88%E0%B8%AD%E0%B8%87%20PF%20CHECK%20APP">sbr@oag.go.th</a> หรือ<span style="white-space:nowrap">โทร. 0 3650 7420-1</span> พร้อมรายละเอียดหรือภาพหน้าจอประกอบ (หากมี)</p>
+  <p class="foot-beta" role="note" style="border-style:solid">โปรแกรมเก็บสถิติจำนวนครั้งที่เข้าใช้งานแบบไม่ระบุตัวตน ไม่เก็บข้อมูลที่กรอกในโปรแกรม</p>
   <nav aria-label="ลิงก์ส่วนท้าย"><a href="manual.html">คู่มือการใช้งาน</a><a href="install.html">วิธีติดตั้งบนโน้ตบุ๊ก</a><a href="https://yutiam15.github.io/PK-check-app/">โปรแกรมตรวจสอบค่า K</a></nav>
-  <div class="ver">เวอร์ชัน 2569.12.11 · fcheck-v21 · ตาราง ว 364/2559 · ว 281/2563 · ว 1288/2565 · ว 499/2566 · ว 481/2569</div>
+  <div class="ver">เวอร์ชัน 2569.12.13 · fcheck-v22 · ตาราง ว 364/2559 · ว 281/2563 · ว 1288/2565 · ว 499/2566 · ว 481/2569</div>
 </footer>
 </div>
 
@@ -597,6 +613,7 @@ function renderQuick(){
    <div><span>ผลต่าง</span><b>${d != null ? (d > 0 ? "+" : "") + f4(d) : "–"}</b></div><div><span>ผลกระทบต่อราคากลาง (บาท)</span><b>${imp != null && Math.abs(d) >= 5e-5 ? (imp > 0 ? "+" : "") + money(imp) : "0.00"}</b></div></div>
    <span class="hint">ตาราง ${esc(e.L.ver.short)} งาน${esc(e.L.t.w)} ${e.L.no}/12 (หน้า ${e.L.t.p}) คอลัมน์ "${esc(e.L.col)}" · ${esc(MODES[S.p.round])} = ${f4(e.Fx)} · ${e.alts.map(x => esc(MODES[x.m]) + " = " + f4(x.F)).join(" · ")} · ดูวิธีคำนวณโดยละเอียดได้ที่หัวข้อ "วิธีคำนวณโดยละเอียด" ด้านล่าง</span>`;
 }
+{ let lastF=""; $("q_f").addEventListener("change", () => { const v=$("q_f").value.trim(); if(v && v!==lastF){ lastF=v; PFSTAT("check-f","ตรวจ Factor F"); } }); }
 ["q_work","q_cost","q_f"].forEach(id => $(id).addEventListener("input", e => {
   const it = firstItem(), k = {q_work:"work", q_cost:"cost", q_f:"f"}[id];
   it[k] = e.target.value; if (!it.label) it.label = "รายการที่ 1"; S.sel = it.id; S.example = false; render(false);

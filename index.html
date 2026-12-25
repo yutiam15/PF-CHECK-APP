@@ -240,6 +240,28 @@ window.PFSTAT=(function(){
 
 <div class="wrap">
 <div id="installBar" class="install" hidden></div>
+<!-- โลโก้เทศกาล (ชั่วคราว) · เปิด/ปิดที่ FESTIVE.on · ช่วงวันเป็น "เดือน-วัน" ใช้ซ้ำได้ทุกปี · ตามเวลาประเทศไทย · ทดสอบ: ?festive=on / ?festive=off -->
+<style>
+.festive{display:flex;justify-content:center;margin:0 0 10px}
+.festive[hidden]{display:none}
+.festive img{display:block;width:min(460px,100%);height:auto;aspect-ratio:1000/335;filter:drop-shadow(0 4px 10px rgba(0,0,0,.18))}
+@media (max-width:640px){.festive{margin:0 0 8px}.festive img{width:min(420px,96%)}}
+</style>
+<div class="festive" id="festive" hidden><img alt="" width="1000" height="335" decoding="async"></div>
+<script>
+(function(){
+  const FESTIVE = { on: true, items: [
+    { from: "12-25", to: "12-31", img: "icons/festive-xmas.webp", alt: "Merry Christmas สุขสันต์วันคริสต์มาส" }
+  ]};
+  const box = document.getElementById("festive"); if (!box) return;
+  let force = null; try { force = new URLSearchParams(location.search).get("festive"); } catch (e) {}
+  const th = new Date(Date.now() + 7 * 3600e3), p = n => String(n).padStart(2, "0");
+  const md = p(th.getUTCMonth() + 1) + "-" + p(th.getUTCDate());
+  const it = force === "off" ? null : FESTIVE.items.find(x => force === "on" || (FESTIVE.on && md >= x.from && md <= x.to));
+  if (!it) return;
+  const img = box.querySelector("img"); img.alt = it.alt; img.onerror = () => { box.hidden = true; }; img.src = it.img; box.hidden = false;
+})();
+</script>
 <header class="top">
   <div class="brand">
     <img class="plogo" src="icons/pf-logo.webp" alt="PF Factor F" width="96" height="96">
@@ -348,7 +370,7 @@ window.PFSTAT=(function(){
   <p class="foot-beta" role="note"><b>โปรแกรมอยู่ระหว่างการพัฒนา</b> หากพบข้อบกพร่องหรือความผิดพลาด โปรดแจ้งผู้พัฒนาโปรแกรมทางไปรษณีย์อิเล็กทรอนิกส์ <a href="mailto:sbr@oag.go.th?subject=%E0%B9%81%E0%B8%88%E0%B9%89%E0%B8%87%E0%B8%82%E0%B9%89%E0%B8%AD%E0%B8%9A%E0%B8%81%E0%B8%9E%E0%B8%A3%E0%B9%88%E0%B8%AD%E0%B8%87%20PF%20CHECK%20APP">sbr@oag.go.th</a> หรือ<span style="white-space:nowrap">โทร. 0 3650 7420-1</span> พร้อมรายละเอียดหรือภาพหน้าจอประกอบ (หากมี)</p>
   <p class="foot-beta" role="note" style="border-style:solid">โปรแกรมเก็บสถิติจำนวนครั้งที่เข้าใช้งานแบบไม่ระบุตัวตน ไม่เก็บข้อมูลที่กรอกในโปรแกรม</p>
   <nav aria-label="ลิงก์ส่วนท้าย"><a href="manual.html">คู่มือการใช้งาน</a><a href="install.html">วิธีติดตั้งบนโน้ตบุ๊ก</a><a href="https://yutiam15.github.io/PK-check-app/">โปรแกรมตรวจสอบค่า K</a></nav>
-  <div class="ver">เวอร์ชัน 2569.12.14 · fcheck-v23 · ตาราง ว 364/2559 · ว 281/2563 · ว 1288/2565 · ว 499/2566 · ว 481/2569</div>
+  <div class="ver">เวอร์ชัน 2569.12.25 · fcheck-v24 · ตาราง ว 364/2559 · ว 281/2563 · ว 1288/2565 · ว 499/2566 · ว 481/2569</div>
 </footer>
 </div>
 
